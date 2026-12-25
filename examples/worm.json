@@ -1,0 +1,206 @@
+{
+  "name": "Easy breakfast",
+  "line": "Always ask his mum first.",
+  "pages": 48,
+  "style": "ink",
+  "ink": "#2a1430",
+  "table": "#4fd3b4",
+  "cover": { "color": "#ffd84d", "who": "bird", "page": 27 },
+  "scene": {
+    "color": "#ffe27a",
+    "back": [
+      { "shape": "oval", "size": [60, 26], "at": [10, 8], "color": "#ffd04a" },
+      { "shape": "oval", "size": [50, 22], "at": [66, 8], "color": "#ffd04a" },
+      { "shape": "oval", "size": [9, 9], "at": [31, 43], "color": "#ff8a3d" }
+    ],
+    "front": [
+      { "shape": "polygon", "points": [[-4, -4], [-4, 12], [76, 12], [76, -4]], "color": "#6fbf4b", "edge": true },
+      { "shape": "box", "size": [90, 8], "at": [36, 2.4], "color": "#7a4a32" },
+      { "shape": "oval", "size": [4, 2.4], "at": [12, 3], "color": "#94603f" },
+      { "shape": "oval", "size": [3, 2], "at": [52, 2], "color": "#94603f" },
+      { "shape": "oval", "size": [2.6, 1.8], "at": [30, 4], "color": "#94603f" },
+      { "shape": "line", "points": [[3, 11.6], [2.4, 14.4]], "thick": 0.8, "color": "#4d9a30" },
+      { "shape": "line", "points": [[16, 11.6], [15.4, 14.4]], "thick": 0.8, "color": "#4d9a30" },
+      { "shape": "line", "points": [[59, 11.6], [58.4, 14.4]], "thick": 0.8, "color": "#4d9a30" },
+      { "shape": "line", "points": [[67, 11.6], [66.4, 14.4]], "thick": 0.8, "color": "#4d9a30" },
+      { "shape": "line", "points": [[5, 11.6], [5.6, 15]], "thick": 0.8, "color": "#4d9a30" },
+      { "shape": "line", "points": [[18, 11.6], [18.6, 15]], "thick": 0.8, "color": "#4d9a30" },
+      { "shape": "line", "points": [[61, 11.6], [61.6, 15]], "thick": 0.8, "color": "#4d9a30" },
+      { "shape": "line", "points": [[69, 11.6], [69.6, 15]], "thick": 0.8, "color": "#4d9a30" }
+    ]
+  },
+  "cast": [
+    {
+      "name": "mum",
+      "soft": 0.4,
+      "pivot": [0, 0],
+      "parts": [
+        {
+          "name": "neck",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "box", "size": [24, 40], "at": [0, 10], "color": "#ff8fab" },
+            { "shape": "line", "points": [[-11.6, 3], [0, 1.4], [11.6, 3]], "thick": 0.9, "color": "#e8607f" },
+            { "shape": "line", "points": [[-11.6, 10], [0, 8.4], [11.6, 10]], "thick": 0.9, "color": "#e8607f" },
+            { "shape": "line", "points": [[-11.6, 17], [0, 15.4], [11.6, 17]], "thick": 0.9, "color": "#e8607f" }
+          ]
+        },
+        {
+          "name": "head",
+          "on": "neck",
+          "at": [0, 27],
+          "loose": 0.15,
+          "shapes": [
+            { "shape": "oval", "size": [28, 24], "at": [0, 2], "color": "#ff8fab" },
+            { "shape": "eye", "size": [9, 10.5], "at": [-6, 5] },
+            { "shape": "eye", "size": [9, 10.5], "at": [6, 5] },
+            { "shape": "mouth", "size": [12, 6], "at": [0, -4], "color": "#7c1f45" },
+            { "shape": "oval", "size": [4.4, 2.6], "at": [-11, -1.6], "color": "#e8607f" },
+            { "shape": "oval", "size": [4.4, 2.6], "at": [11, -1.6], "color": "#e8607f" }
+          ]
+        },
+        {
+          "name": "bow",
+          "on": "head",
+          "at": [7, 12.6],
+          "loose": 0.4,
+          "shapes": [
+            { "shape": "triangle", "size": [6, 6.4], "at": [-3, 0], "turn": 90, "color": "#6a4be0" },
+            { "shape": "triangle", "size": [6, 6.4], "at": [3, 0], "turn": -90, "color": "#6a4be0" },
+            { "shape": "oval", "size": [3, 3], "at": [0, 0], "color": "#8f76ff" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "worm",
+      "soft": 0.3,
+      "parts": [
+        {
+          "name": "body",
+          "at": [0, -6],
+          "limb": { "to": [0, 6], "thick": 4.2, "bend": 0.6, "color": "#ff8fab" },
+          "shapes": [
+            { "shape": "oval", "size": [6.4, 6], "at": [0, 1], "color": "#ff8fab" },
+            { "shape": "eye", "size": [2.8, 3.2], "at": [-1.5, 2] },
+            { "shape": "eye", "size": [2.8, 3.2], "at": [1.5, 2] },
+            { "shape": "mouth", "size": [2.6, 1.8], "at": [0, -0.6], "color": "#7c1f45" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bird",
+      "soft": 0.5,
+      "pivot": [0, 6],
+      "parts": [
+        {
+          "name": "far leg",
+          "on": "body",
+          "at": [1.6, -5],
+          "limb": { "to": [1.8, 0.6], "thick": 1.1, "color": "#e07a1f", "leg": true },
+          "shapes": [{ "shape": "oval", "size": [3.6, 1.2], "at": [0.8, 0], "color": "#e07a1f" }]
+        },
+        {
+          "name": "tail",
+          "on": "body",
+          "at": [-6, 1],
+          "loose": 0.7,
+          "shapes": [{ "shape": "blob", "points": [[1, -1.6], [-6, 1], [-8, 4], [-5.6, 4.6], [1, 2.2]], "color": "#1f5fb8" }]
+        },
+        {
+          "name": "leg",
+          "on": "body",
+          "at": [-1.6, -5],
+          "limb": { "to": [-1.6, 0.6], "thick": 1.1, "color": "#ff9a2e", "leg": true },
+          "shapes": [{ "shape": "oval", "size": [3.6, 1.2], "at": [0.8, 0], "color": "#ff9a2e" }]
+        },
+        {
+          "name": "body",
+          "at": [0, 9.4],
+          "shapes": [
+            { "shape": "oval", "size": [16.5, 14.5], "at": [0, 0], "color": "#2f7de1" },
+            { "shape": "oval", "size": [9, 9], "at": [2.6, -2], "color": "#cfe6ff" }
+          ]
+        },
+        {
+          "name": "wing",
+          "on": "body",
+          "at": [-1.6, 1.6],
+          "loose": 0.5,
+          "shapes": [{ "shape": "blob", "points": [[1.4, 1.4], [-2.6, 1], [-6.6, -2.6], [-4, -4], [0, -3.4], [2, -1]], "color": "#1f5fb8" }]
+        },
+        {
+          "name": "head",
+          "on": "body",
+          "at": [3, 6],
+          "loose": 0.12,
+          "shapes": [
+            { "shape": "blob", "points": [[-2, 6], [-4.6, 10], [-1.6, 9], [-1, 11.6], [1, 8.6], [1, 6]], "color": "#1f5fb8" },
+            { "shape": "oval", "size": [12.6, 11.6], "at": [0, 2], "color": "#2f7de1" },
+            { "shape": "eye", "size": [4.8, 5.4], "at": [-0.6, 3.4] },
+            { "shape": "eye", "size": [4.8, 5.4], "at": [4, 3.4] }
+          ]
+        },
+        {
+          "name": "beak",
+          "on": "head",
+          "at": [5.4, 0.6],
+          "shapes": [
+            { "shape": "triangle", "size": [4.4, 6.4], "at": [2.4, 0], "turn": 90, "color": "#ff9a2e" },
+            { "shape": "line", "points": [[0, -0.2], [4, -0.3]], "thick": 0.4, "color": "#2a1430" }
+          ]
+        }
+      ]
+    }
+  ],
+  "script": [
+    {
+      "page": 1,
+      "note": "A worm, minding its business",
+      "do": { "worm": { "at": [41, 12], "mood": "happy", "eyes": "you" }, "bird": { "at": [-5, 12], "mood": "happy", "eyes": "worm" } }
+    },
+    { "page": 2, "do": { "bird": { "at": [21, 12], "how": "hop", "hops": 2, "arc": 7, "for": 9 } } },
+    { "page": 9, "do": { "worm": { "mood": "shock", "eyes": "bird", "for": 2 } } },
+    {
+      "page": 12,
+      "note": "Got it",
+      "do": { "bird": { "turn": 14, "at": [25, 12], "how": "snap", "for": 5 }, "worm": { "for": 3, "parts": { "body": { "reach": "bird.beak" } } } }
+    },
+    {
+      "page": 16,
+      "note": "Pull",
+      "do": { "bird": { "at": [17, 12], "turn": -16, "mood": "strain", "for": 5 }, "worm": { "mood": "scared", "eyes": "you", "for": 2 } }
+    },
+    { "page": 21, "note": "Pull harder", "do": { "bird": { "at": [16.4, 12], "turn": -22, "how": "snap", "for": 6 } } },
+    {
+      "page": 24,
+      "note": "The ground shakes",
+      "camera": { "shake": 1.1, "for": 9 },
+      "do": { "mum": { "at": [53, -34], "mood": "angry", "eyes": "bird", "size": 0.94 } },
+      "fx": [{ "kind": "bits", "at": [53, 9], "color": "#6fbf4b", "size": 1.2, "for": 6 }]
+    },
+    { "page": 25, "do": { "mum": { "at": [53, 2], "how": "stop", "for": 8 } } },
+    { "page": 29, "do": { "bird": { "eyes": "mum.head", "mood": "shock", "for": 2 } } },
+    {
+      "page": 32,
+      "note": "Let go. Smile",
+      "do": {
+        "worm": { "mood": "calm", "eyes": "mum.head", "parts": { "body": { "reach": "rest", "how": "spring", "for": 7 } } },
+        "bird": { "turn": 0, "at": [15, 12], "mood": "scared", "for": 4 }
+      }
+    },
+    { "page": 36, "do": { "mum": { "at": [46, 1], "turn": -9, "how": "snap", "for": 4 } } },
+    { "page": 38, "note": "Bye", "do": { "bird": { "flip": true, "for": 2, "eyes": "left" } } },
+    {
+      "page": 39,
+      "do": { "bird": { "at": [-30, 14], "how": "start", "for": 6 } },
+      "fx": [{ "kind": "dust", "at": [14, 13], "size": 1.4, "for": 7 }]
+    },
+    {
+      "page": 42,
+      "do": { "mum": { "at": [51, 2], "turn": 5, "mood": "happy", "eyes": "worm", "for": 4 }, "worm": { "mood": "laugh", "for": 2 } },
+      "fx": [{ "kind": "hearts", "at": [36, 24], "size": 1.2, "for": 12 }]
+    }
+  ]
+}

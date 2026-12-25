@@ -1,0 +1,315 @@
+{
+  "name": "Cat pushes cup",
+  "line": "The cup has friends.",
+  "pages": 48,
+  "style": "ink",
+  "table": "#c5f04a",
+  "cover": { "color": "#ff7a59", "who": "cat", "page": 9 },
+  "scene": {
+    "color": "#a5dfe3",
+    "back": [
+      { "shape": "box", "size": [16, 17], "at": [29, 41], "color": "#fffbe8", "edge": true },
+      { "shape": "box", "size": [13.6, 14.6], "at": [29, 41], "color": "#d9f3ff" },
+      { "shape": "line", "points": [[29, 33], [29, 49]], "thick": 1, "color": "#fffbe8" },
+      { "shape": "box", "size": [76, 4], "at": [36, 1], "color": "#7cc3c9" },
+      { "shape": "box", "size": [3, 16], "at": [20, 6], "color": "#8a4b3a", "edge": true },
+      { "shape": "box", "size": [3, 16], "at": [55, 6], "color": "#8a4b3a", "edge": true },
+      { "shape": "box", "size": [45, 3.4], "at": [37.5, 13.8], "color": "#b8644c", "edge": true }
+    ]
+  },
+  "cast": [
+    {
+      "name": "cat",
+      "soft": 0.55,
+      "pivot": [0, 9],
+      "parts": [
+        { "name": "tail", "on": "body", "at": [5, 2.4], "loose": 0.7, "limb": { "to": [13, 9], "thick": 2.7, "bend": -3.5, "color": "#f58a3c" } },
+        {
+          "name": "body",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "blob", "points": [[-6.6, 0], [-6.9, 5], [-4, 13], [0, 15], [4, 13], [7, 5], [6.8, 0], [0, -0.3]], "color": "#f58a3c" },
+            { "shape": "oval", "size": [7, 9], "at": [-1, 6.5], "color": "#fff4e2" },
+            { "shape": "line", "points": [[6.2, 8], [3.8, 7.6]], "thick": 1, "color": "#d96a22" },
+            { "shape": "line", "points": [[6.8, 5.4], [4.2, 5.1]], "thick": 1, "color": "#d96a22" }
+          ]
+        },
+        { "name": "foot", "at": [3.6, 1.3], "shapes": [{ "shape": "oval", "size": [5.4, 2.8], "at": [0, 0], "color": "#f58a3c" }] },
+        { "name": "foot2", "at": [-3, 1.3], "shapes": [{ "shape": "oval", "size": [5.4, 2.8], "at": [0, 0], "color": "#f58a3c" }] },
+        {
+          "name": "head",
+          "on": "body",
+          "at": [0, 13],
+          "loose": 0.18,
+          "shapes": [
+            { "shape": "triangle", "size": [5.6, 6.4], "at": [-5.3, 10.4], "turn": -20, "color": "#f58a3c" },
+            { "shape": "triangle", "size": [5.6, 6.4], "at": [5.3, 10.4], "turn": 20, "color": "#f58a3c" },
+            { "shape": "triangle", "size": [2.8, 3.6], "at": [-5.1, 9.9], "turn": -20, "color": "#ffc1a6" },
+            { "shape": "triangle", "size": [2.8, 3.6], "at": [5.1, 9.9], "turn": 20, "color": "#ffc1a6" },
+            { "shape": "oval", "size": [18, 13.6], "at": [0, 4.6], "color": "#f58a3c" },
+            { "shape": "line", "points": [[0, 11], [0, 8.6]], "thick": 1.1, "color": "#d96a22" },
+            { "shape": "line", "points": [[-2.4, 10.6], [-1.9, 8.9]], "thick": 1.1, "color": "#d96a22" },
+            { "shape": "line", "points": [[2.4, 10.6], [1.9, 8.9]], "thick": 1.1, "color": "#d96a22" },
+            { "shape": "oval", "size": [8.6, 5.2], "at": [0, 0.9], "color": "#fff4e2" },
+            { "shape": "eye", "size": [5, 5.6], "at": [-3.9, 5.3], "pupil": 0.55 },
+            { "shape": "eye", "size": [5, 5.6], "at": [3.9, 5.3], "pupil": 0.55 },
+            { "shape": "mouth", "size": [4.6, 3], "at": [0, 0.1], "color": "#6b1f2c" },
+            { "shape": "oval", "size": [2.2, 1.4], "at": [0, 2.4], "color": "#e8566d" },
+            { "shape": "line", "points": [[-6, 1.6], [-11, 2.4]], "thick": 0.35, "color": "#26222e" },
+            { "shape": "line", "points": [[-6, 0.6], [-11, 0.2]], "thick": 0.35, "color": "#26222e" },
+            { "shape": "line", "points": [[6, 1.6], [11, 2.4]], "thick": 0.35, "color": "#26222e" },
+            { "shape": "line", "points": [[6, 0.6], [11, 0.2]], "thick": 0.35, "color": "#26222e" }
+          ]
+        },
+        {
+          "name": "arm",
+          "on": "body",
+          "at": [-4.4, 8.6],
+          "limb": { "to": [-6, 1.4], "thick": 3.2, "bend": -1, "color": "#f58a3c" },
+          "shapes": [{ "shape": "oval", "size": [4.4, 3.8], "at": [0, 0], "color": "#fff4e2" }]
+        }
+      ]
+    },
+    {
+      "name": "cup",
+      "soft": 0.35,
+      "pivot": [0, 4],
+      "parts": [
+        {
+          "name": "handle",
+          "at": [3.4, 4],
+          "shapes": [
+            { "shape": "line", "points": [[0, 1.7], [2.6, 1.5], [2.6, -1.5], [0, -1.9]], "thick": 2.3, "color": "#26222e" },
+            { "shape": "line", "points": [[0, 1.7], [2.6, 1.5], [2.6, -1.5], [0, -1.9]], "thick": 1.2, "color": "#ee3f4d" }
+          ]
+        },
+        {
+          "name": "body",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "polygon", "points": [[-4, 8], [4, 8], [3.3, 0.6], [2.6, 0], [-2.6, 0], [-3.3, 0.6]], "color": "#ee3f4d" },
+            { "shape": "box", "size": [7.1, 1], "at": [0, 1.44], "color": "#ffffff" }
+          ]
+        },
+        {
+          "name": "face",
+          "on": "body",
+          "at": [0, 4.4],
+          "hidden": true,
+          "shapes": [
+            { "shape": "eye", "size": [2.7, 3], "at": [-1.7, 0.7] },
+            { "shape": "eye", "size": [2.7, 3], "at": [1.7, 0.7] },
+            { "shape": "mouth", "size": [2.6, 1.8], "at": [0, -1.5], "color": "#26222e" }
+          ]
+        },
+        {
+          "name": "plaster",
+          "on": "body",
+          "at": [-1.92, 6.88],
+          "hidden": true,
+          "shapes": [{ "shape": "box", "size": [3.6, 1.3], "at": [0, 0], "turn": -28, "color": "#ffd9a8", "edge": true }]
+        }
+      ]
+    },
+    {
+      "name": "red",
+      "soft": 0.35,
+      "pivot": [0, 5],
+      "parts": [
+        {
+          "name": "handle",
+          "at": [2.9, 5],
+          "shapes": [
+            { "shape": "line", "points": [[0, 1.7], [2.6, 1.5], [2.6, -1.5], [0, -1.9]], "thick": 2.3, "color": "#26222e" },
+            { "shape": "line", "points": [[0, 1.7], [2.6, 1.5], [2.6, -1.5], [0, -1.9]], "thick": 1.2, "color": "#5b6ee1" }
+          ]
+        },
+        {
+          "name": "body",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "polygon", "points": [[-3.5, 10], [3.5, 10], [2.8, 0.6], [2.1, 0], [-2.1, 0], [-2.8, 0.6]], "color": "#5b6ee1" },
+            { "shape": "box", "size": [6.1, 1], "at": [0, 1.7999999999999998], "color": "#ffffff" }
+          ]
+        },
+        {
+          "name": "face",
+          "on": "body",
+          "at": [0, 5.5],
+          "hidden": true,
+          "shapes": [
+            { "shape": "eye", "size": [2.7, 3], "at": [-1.7, 0.7] },
+            { "shape": "eye", "size": [2.7, 3], "at": [1.7, 0.7] },
+            { "shape": "mouth", "size": [2.6, 1.8], "at": [0, -1.5], "color": "#26222e" }
+          ]
+        },
+        {
+          "name": "plaster",
+          "on": "body",
+          "at": [-1.68, 8.6],
+          "hidden": true,
+          "shapes": [{ "shape": "box", "size": [3.6, 1.3], "at": [0, 0], "turn": -28, "color": "#ffd9a8", "edge": true }]
+        }
+      ]
+    },
+    {
+      "name": "big",
+      "soft": 0.35,
+      "pivot": [0, 5.5],
+      "parts": [
+        {
+          "name": "handle",
+          "at": [4.9, 5.5],
+          "shapes": [
+            { "shape": "line", "points": [[0, 1.7], [2.6, 1.5], [2.6, -1.5], [0, -1.9]], "thick": 2.3, "color": "#26222e" },
+            { "shape": "line", "points": [[0, 1.7], [2.6, 1.5], [2.6, -1.5], [0, -1.9]], "thick": 1.2, "color": "#ffd23c" }
+          ]
+        },
+        {
+          "name": "body",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "polygon", "points": [[-5.5, 11], [5.5, 11], [4.8, 0.6], [4.1, 0], [-4.1, 0], [-4.8, 0.6]], "color": "#ffd23c" },
+            { "shape": "box", "size": [10.1, 1], "at": [0, 1.98], "color": "#ffffff" }
+          ]
+        },
+        {
+          "name": "face",
+          "on": "body",
+          "at": [0, 6.050000000000001],
+          "hidden": true,
+          "shapes": [
+            { "shape": "eye", "size": [2.7, 3], "at": [-1.7, 0.7] },
+            { "shape": "eye", "size": [2.7, 3], "at": [1.7, 0.7] },
+            { "shape": "mouth", "size": [2.6, 1.8], "at": [0, -1.5], "color": "#26222e" }
+          ]
+        },
+        {
+          "name": "plaster",
+          "on": "body",
+          "at": [-2.6399999999999997, 9.459999999999999],
+          "hidden": true,
+          "shapes": [{ "shape": "box", "size": [3.6, 1.3], "at": [0, 0], "turn": -28, "color": "#ffd9a8", "edge": true }]
+        }
+      ]
+    },
+    {
+      "name": "tiny",
+      "soft": 0.35,
+      "pivot": [0, 2.75],
+      "parts": [
+        {
+          "name": "handle",
+          "at": [2.4, 2.75],
+          "shapes": [
+            { "shape": "line", "points": [[0, 1.7], [2.6, 1.5], [2.6, -1.5], [0, -1.9]], "thick": 2.3, "color": "#26222e" },
+            { "shape": "line", "points": [[0, 1.7], [2.6, 1.5], [2.6, -1.5], [0, -1.9]], "thick": 1.2, "color": "#ffffff" }
+          ]
+        },
+        {
+          "name": "body",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "polygon", "points": [[-3, 5.5], [3, 5.5], [2.3, 0.6], [1.6, 0], [-1.6, 0], [-2.3, 0.6]], "color": "#ffffff" },
+            { "shape": "box", "size": [5.1, 1], "at": [0, 0.99], "color": "#ffffff" }
+          ]
+        },
+        {
+          "name": "face",
+          "on": "body",
+          "at": [0, 3.0250000000000004],
+          "hidden": true,
+          "shapes": [
+            { "shape": "eye", "size": [2.7, 3], "at": [-1.7, 0.7] },
+            { "shape": "eye", "size": [2.7, 3], "at": [1.7, 0.7] },
+            { "shape": "mouth", "size": [2.6, 1.8], "at": [0, -1.5], "color": "#26222e" }
+          ]
+        },
+        {
+          "name": "plaster",
+          "on": "body",
+          "at": [-1.44, 4.7299999999999995],
+          "hidden": true,
+          "shapes": [{ "shape": "box", "size": [3.6, 1.3], "at": [0, 0], "turn": -28, "color": "#ffd9a8", "edge": true }]
+        }
+      ]
+    }
+  ],
+  "script": [
+    {
+      "page": 1,
+      "note": "A quiet morning",
+      "do": { "cat": { "at": [47, 15.5], "size": 1.12, "mood": "bored", "eyes": "you" }, "cup": { "at": [32, 15.5], "size": 1.1 } }
+    },
+    { "page": 3, "do": { "cat": { "eyes": "cup" } } },
+    { "page": 5, "note": "The paw goes out", "do": { "cat": { "for": 4, "parts": { "arm": { "reach": "cup" }, "head": { "turn": -6 } } } } },
+    {
+      "page": 9,
+      "note": "It pushes, and looks at you",
+      "do": { "cat": { "mood": "smug", "eyes": "you", "for": 3 }, "cup": { "at": [25, 15.5], "how": "soft", "for": 5 } }
+    },
+    { "page": 14, "do": { "cup": { "at": [17, 15.5], "how": "soft", "for": 4 }, "cat": { "at": [45, 15.5], "turn": -4, "for": 4 } } },
+    {
+      "page": 18,
+      "note": "Over it goes",
+      "do": {
+        "cup": { "at": [9, -14], "how": "fall", "turn": -150, "for": 6 },
+        "cat": { "at": [47, 15.5], "turn": 0, "eyes": "cup", "for": 5, "parts": { "arm": { "reach": "rest" }, "head": { "turn": 0 } } }
+      }
+    },
+    {
+      "page": 23,
+      "note": "Crash",
+      "camera": { "shake": 1.2, "for": 5 },
+      "fx": [{ "kind": "bits", "at": [9, 0], "color": "#ee3f4d", "size": 1.3, "for": 8 }],
+      "do": {
+        "cat": { "mood": "laugh", "eyes": "you", "for": 3 },
+        "cup": { "at": [6, -9.5], "turn": 0, "how": "cut", "for": 0, "parts": { "face": { "show": true }, "plaster": { "show": true } } }
+      }
+    },
+    {
+      "page": 27,
+      "note": "The cup is back",
+      "do": { "cup": { "at": [25, 15.5], "how": "jump", "arc": 6, "for": 8, "mood": "angry", "eyes": "cat" } }
+    },
+    {
+      "page": 28,
+      "do": {
+        "big": { "at": [3, -11.5], "mood": "angry", "eyes": "cat", "parts": { "face": { "show": true } } },
+        "red": { "at": [6, -10.5], "mood": "angry", "eyes": "cat", "parts": { "face": { "show": true } } },
+        "tiny": { "at": [6, -7], "mood": "angry", "eyes": "cat", "parts": { "face": { "show": true } } }
+      }
+    },
+    { "page": 29, "do": { "cat": { "mood": "shock", "eyes": "cup", "for": 2 } } },
+    {
+      "page": 30,
+      "note": "With friends",
+      "do": {
+        "red": { "at": [33, 15.5], "how": "jump", "arc": 9, "for": 9 },
+        "big": { "at": [15.5, 15.5], "how": "jump", "arc": 6, "for": 9, "layer": -1 },
+        "tiny": { "at": [25, 24.3], "how": "jump", "arc": 6, "for": 9 }
+      }
+    },
+    { "page": 34, "do": { "cat": { "mood": "scared", "for": 3 } } },
+    {
+      "page": 39,
+      "note": "They push",
+      "do": {
+        "red": { "at": [51, 15.5], "how": "snap", "for": 6 },
+        "cup": { "at": [43, 15.5], "how": "snap", "for": 6 },
+        "tiny": { "at": [43, 24.3], "how": "snap", "for": 6 },
+        "big": { "at": [33.5, 15.5], "how": "snap", "for": 6 }
+      }
+    },
+    { "page": 41, "do": { "cat": { "at": [76, -14], "how": "jump", "arc": 5, "turn": 110, "for": 7, "layer": 3 } } },
+    {
+      "page": 45,
+      "do": {
+        "cup": { "mood": "smug", "eyes": "you", "for": 2 },
+        "red": { "mood": "happy", "eyes": "you", "for": 2 },
+        "big": { "mood": "happy", "eyes": "you", "for": 2 },
+        "tiny": { "mood": "laugh", "eyes": "you", "for": 2 }
+      }
+    }
+  ]
+}

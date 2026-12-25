@@ -1,0 +1,297 @@
+{
+  "name": "Sheep number three",
+  "line": "Counting them was never this hard.",
+  "pages": 48,
+  "style": "flat",
+  "table": "#8f8bff",
+  "cover": { "color": "#2c2f7c", "who": "three", "page": 33 },
+  "scene": {
+    "color": "#23286b",
+    "back": [
+      { "shape": "oval", "size": [13, 13], "at": [11, 40], "color": "#fff0b8" },
+      { "shape": "oval", "size": [11, 11], "at": [7.8, 41.6], "color": "#23286b" },
+      { "shape": "star", "size": [2.0999999999999996, 2.0999999999999996], "at": [70, 46], "color": "#ffe68a" },
+      { "shape": "star", "size": [1.6500000000000001, 1.6500000000000001], "at": [22, 45], "color": "#ffe68a" },
+      { "shape": "star", "size": [2.0999999999999996, 2.0999999999999996], "at": [31, 46], "color": "#ffe68a" },
+      { "shape": "star", "size": [1.6500000000000001, 1.6500000000000001], "at": [44, 41], "color": "#ffe68a" },
+      { "shape": "star", "size": [1.5, 1.5], "at": [20, 31], "color": "#ffe68a" },
+      { "shape": "star", "size": [1.7999999999999998, 1.7999999999999998], "at": [66, 29], "color": "#ffe68a" },
+      { "shape": "star", "size": [1.5, 1.5], "at": [49, 47], "color": "#ffe68a" },
+      { "shape": "oval", "size": [70, 30], "at": [12, 4], "color": "#2f3f8f" },
+      { "shape": "oval", "size": [80, 26], "at": [64, 3], "color": "#35499c" },
+      { "shape": "box", "size": [80, 12], "at": [36, 3], "color": "#4bb07a" }
+    ],
+    "front": [
+      { "shape": "polygon", "points": [[2, -1], [2.6, 3.4], [3.5, 1.4], [4.2, 4.6], [5, 1.4], [6, 3], [6.2, -1]], "color": "#66c98f" },
+      { "shape": "polygon", "points": [[15, -1], [15.6, 3.4], [16.5, 1.4], [17.2, 4.6], [18, 1.4], [19, 3], [19.2, -1]], "color": "#3a9a69" },
+      { "shape": "polygon", "points": [[28, -1], [28.6, 3.4], [29.5, 1.4], [30.2, 4.6], [31, 1.4], [32, 3], [32.2, -1]], "color": "#66c98f" },
+      { "shape": "polygon", "points": [[45, -1], [45.6, 3.4], [46.5, 1.4], [47.2, 4.6], [48, 1.4], [49, 3], [49.2, -1]], "color": "#3a9a69" },
+      { "shape": "polygon", "points": [[56, -1], [56.6, 3.4], [57.5, 1.4], [58.2, 4.6], [59, 1.4], [60, 3], [60.2, -1]], "color": "#66c98f" },
+      { "shape": "polygon", "points": [[67, -1], [67.6, 3.4], [68.5, 1.4], [69.2, 4.6], [70, 1.4], [71, 3], [71.2, -1]], "color": "#3a9a69" }
+    ]
+  },
+  "cast": [
+    {
+      "name": "text 1",
+      "soft": 0.3,
+      "parts": [{ "name": "n", "at": [0, 0], "shapes": [{ "shape": "text", "text": "1", "size": [9, 11], "at": [0, 0], "color": "#ffe68a" }] }]
+    },
+    {
+      "name": "text 2",
+      "soft": 0.3,
+      "parts": [{ "name": "n", "at": [0, 0], "shapes": [{ "shape": "text", "text": "2", "size": [9, 11], "at": [0, 0], "color": "#ffe68a" }] }]
+    },
+    {
+      "name": "text 3",
+      "soft": 0.3,
+      "parts": [{ "name": "n", "at": [0, 0], "shapes": [{ "shape": "text", "text": "3", "size": [9, 11], "at": [0, 0], "color": "#ff8fb0" }] }]
+    },
+    {
+      "name": "fence",
+      "soft": 0.45,
+      "pivot": [0, 6],
+      "parts": [
+        {
+          "name": "leg 1",
+          "on": "wood",
+          "at": [-4, -6],
+          "hidden": true,
+          "limb": { "to": [-4, -3.6], "thick": 1.4, "color": "#ffcf8a", "leg": true },
+          "shapes": [{ "shape": "oval", "size": [3.6, 1.8], "at": [-0.6, 0], "color": "#ff6a5a" }]
+        },
+        {
+          "name": "leg 2",
+          "on": "wood",
+          "at": [4, -6],
+          "hidden": true,
+          "limb": { "to": [4, -3.6], "thick": 1.4, "color": "#ffcf8a", "leg": true },
+          "shapes": [{ "shape": "oval", "size": [3.6, 1.8], "at": [-0.6, 0], "color": "#ff6a5a" }]
+        },
+        {
+          "name": "wood",
+          "at": [0, 6],
+          "shapes": [
+            { "shape": "box", "size": [2.8, 13.4], "at": [-4.4, 0.5], "color": "#d98d4b" },
+            { "shape": "box", "size": [2.8, 13.4], "at": [4.4, 0.5], "color": "#d98d4b" },
+            { "shape": "box", "size": [14.5, 2.8], "at": [0, 3], "color": "#f0a75f" },
+            { "shape": "box", "size": [14.5, 2.8], "at": [0, -2.4], "color": "#f0a75f" }
+          ]
+        },
+        {
+          "name": "face",
+          "on": "wood",
+          "at": [0, 3.4],
+          "hidden": true,
+          "shapes": [
+            { "shape": "eye", "size": [3.8, 4.4], "at": [-2.2, 1] },
+            { "shape": "eye", "size": [3.8, 4.4], "at": [2.2, 1] },
+            { "shape": "mouth", "size": [4, 2.4], "at": [0, -5.6], "color": "#5a2a1a" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "one",
+      "soft": 0.6,
+      "pivot": [0, 9],
+      "parts": [
+        {
+          "name": "back leg 1",
+          "on": "body",
+          "at": [-5, -3],
+          "limb": { "to": [-4.800000000000001, 0.8], "thick": 2, "color": "#0f1230", "leg": true }
+        },
+        {
+          "name": "back leg 2",
+          "on": "body",
+          "at": [6.6, -3],
+          "limb": { "to": [6.800000000000001, 0.8], "thick": 2, "color": "#0f1230", "leg": true }
+        },
+        {
+          "name": "tail",
+          "on": "body",
+          "at": [-9.4, 1.6],
+          "loose": 0.8,
+          "shapes": [{ "shape": "oval", "size": [4.6, 4], "at": [-1, 0], "color": "#ffffff" }]
+        },
+        { "name": "leg 1", "on": "body", "at": [-6.2, -3], "limb": { "to": [-6.4, 0.8], "thick": 2.2, "color": "#5a4a78", "leg": true } },
+        { "name": "leg 2", "on": "body", "at": [5.2, -3], "limb": { "to": [5.2, 0.8], "thick": 2.2, "color": "#5a4a78", "leg": true } },
+        {
+          "name": "body",
+          "at": [0, 10],
+          "shapes": [
+            { "shape": "oval", "size": [9, 8.549999999999999], "at": [-6, 1], "color": "#ffffff" },
+            { "shape": "oval", "size": [9.5, 9.025], "at": [-2.5, 4], "color": "#ffffff" },
+            { "shape": "oval", "size": [9.5, 9.025], "at": [3, 4], "color": "#ffffff" },
+            { "shape": "oval", "size": [9, 8.549999999999999], "at": [6.6, 1], "color": "#ffffff" },
+            { "shape": "oval", "size": [8.6, 8.17], "at": [3.4, -2.4], "color": "#ffffff" },
+            { "shape": "oval", "size": [9, 8.549999999999999], "at": [-3, -2.4], "color": "#ffffff" },
+            { "shape": "oval", "size": [12, 11.399999999999999], "at": [0, 0], "color": "#ffffff" }
+          ]
+        },
+        {
+          "name": "head",
+          "on": "body",
+          "at": [8.4, 3.4],
+          "loose": 0.25,
+          "shapes": [
+            { "shape": "oval", "size": [4.6, 2.2], "at": [-4, 2.6], "turn": -16, "color": "#5a4a78" },
+            { "shape": "blob", "points": [[-3, 4], [1, 5], [4.4, 2.6], [6.2, -1.6], [4, -4.4], [0, -3.6], [-3, -0.4]], "color": "#5a4a78" },
+            { "shape": "oval", "size": [6, 4], "at": [-0.6, 4.8], "color": "#ffffff" },
+            { "shape": "oval", "size": [4, 3.4], "at": [-2.6, 3.8], "color": "#ffffff" },
+            { "shape": "eye", "size": [3.2, 3.6], "at": [0.6, 1.6], "pupil": 0.55 },
+            { "shape": "eye", "size": [3.2, 3.6], "at": [3.8, 1.3], "pupil": 0.55 },
+            { "shape": "mouth", "size": [3, 1.7], "at": [3.4, -2.2], "color": "#ffb9c4" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two",
+      "soft": 0.6,
+      "pivot": [0, 9],
+      "parts": [
+        {
+          "name": "back leg 1",
+          "on": "body",
+          "at": [-5, -3],
+          "limb": { "to": [-4.800000000000001, 0.8], "thick": 2, "color": "#0f1230", "leg": true }
+        },
+        {
+          "name": "back leg 2",
+          "on": "body",
+          "at": [6.6, -3],
+          "limb": { "to": [6.800000000000001, 0.8], "thick": 2, "color": "#0f1230", "leg": true }
+        },
+        {
+          "name": "tail",
+          "on": "body",
+          "at": [-9.4, 1.6],
+          "loose": 0.8,
+          "shapes": [{ "shape": "oval", "size": [4.6, 4], "at": [-1, 0], "color": "#ffd9e6" }]
+        },
+        { "name": "leg 1", "on": "body", "at": [-6.2, -3], "limb": { "to": [-6.4, 0.8], "thick": 2.2, "color": "#5a4a78", "leg": true } },
+        { "name": "leg 2", "on": "body", "at": [5.2, -3], "limb": { "to": [5.2, 0.8], "thick": 2.2, "color": "#5a4a78", "leg": true } },
+        {
+          "name": "body",
+          "at": [0, 10],
+          "shapes": [
+            { "shape": "oval", "size": [9, 8.549999999999999], "at": [-6, 1], "color": "#ffd9e6" },
+            { "shape": "oval", "size": [9.5, 9.025], "at": [-2.5, 4], "color": "#ffd9e6" },
+            { "shape": "oval", "size": [9.5, 9.025], "at": [3, 4], "color": "#ffd9e6" },
+            { "shape": "oval", "size": [9, 8.549999999999999], "at": [6.6, 1], "color": "#ffd9e6" },
+            { "shape": "oval", "size": [8.6, 8.17], "at": [3.4, -2.4], "color": "#ffd9e6" },
+            { "shape": "oval", "size": [9, 8.549999999999999], "at": [-3, -2.4], "color": "#ffd9e6" },
+            { "shape": "oval", "size": [12, 11.399999999999999], "at": [0, 0], "color": "#ffd9e6" }
+          ]
+        },
+        {
+          "name": "head",
+          "on": "body",
+          "at": [8.4, 3.4],
+          "loose": 0.25,
+          "shapes": [
+            { "shape": "oval", "size": [4.6, 2.2], "at": [-4, 2.6], "turn": -16, "color": "#5a4a78" },
+            { "shape": "blob", "points": [[-3, 4], [1, 5], [4.4, 2.6], [6.2, -1.6], [4, -4.4], [0, -3.6], [-3, -0.4]], "color": "#5a4a78" },
+            { "shape": "oval", "size": [6, 4], "at": [-0.6, 4.8], "color": "#ffd9e6" },
+            { "shape": "oval", "size": [4, 3.4], "at": [-2.6, 3.8], "color": "#ffd9e6" },
+            { "shape": "eye", "size": [3.2, 3.6], "at": [0.6, 1.6], "pupil": 0.55 },
+            { "shape": "eye", "size": [3.2, 3.6], "at": [3.8, 1.3], "pupil": 0.55 },
+            { "shape": "mouth", "size": [3, 1.7], "at": [3.4, -2.2], "color": "#ffb9c4" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three",
+      "soft": 0.6,
+      "pivot": [0, 9],
+      "parts": [
+        {
+          "name": "back leg 1",
+          "on": "body",
+          "at": [-5, -3],
+          "limb": { "to": [-4.800000000000001, 0.8], "thick": 2, "color": "#0f1230", "leg": true }
+        },
+        {
+          "name": "back leg 2",
+          "on": "body",
+          "at": [6.6, -3],
+          "limb": { "to": [6.800000000000001, 0.8], "thick": 2, "color": "#0f1230", "leg": true }
+        },
+        {
+          "name": "tail",
+          "on": "body",
+          "at": [-9.4, 1.6],
+          "loose": 0.8,
+          "shapes": [{ "shape": "oval", "size": [4.6, 4], "at": [-1, 0], "color": "#fff3cf" }]
+        },
+        { "name": "leg 1", "on": "body", "at": [-6.2, -3], "limb": { "to": [-6.4, 0.8], "thick": 2.2, "color": "#46355f", "leg": true } },
+        { "name": "leg 2", "on": "body", "at": [5.2, -3], "limb": { "to": [5.2, 0.8], "thick": 2.2, "color": "#46355f", "leg": true } },
+        {
+          "name": "body",
+          "at": [0, 10],
+          "shapes": [
+            { "shape": "oval", "size": [9, 8.549999999999999], "at": [-6, 1], "color": "#fff3cf" },
+            { "shape": "oval", "size": [9.5, 9.025], "at": [-2.5, 4], "color": "#fff3cf" },
+            { "shape": "oval", "size": [9.5, 9.025], "at": [3, 4], "color": "#fff3cf" },
+            { "shape": "oval", "size": [9, 8.549999999999999], "at": [6.6, 1], "color": "#fff3cf" },
+            { "shape": "oval", "size": [8.6, 8.17], "at": [3.4, -2.4], "color": "#fff3cf" },
+            { "shape": "oval", "size": [9, 8.549999999999999], "at": [-3, -2.4], "color": "#fff3cf" },
+            { "shape": "oval", "size": [12, 11.399999999999999], "at": [0, 0], "color": "#fff3cf" }
+          ]
+        },
+        {
+          "name": "head",
+          "on": "body",
+          "at": [8.4, 3.4],
+          "loose": 0.25,
+          "shapes": [
+            { "shape": "oval", "size": [4.6, 2.2], "at": [-4, 2.6], "turn": -16, "color": "#46355f" },
+            { "shape": "blob", "points": [[-3, 4], [1, 5], [4.4, 2.6], [6.2, -1.6], [4, -4.4], [0, -3.6], [-3, -0.4]], "color": "#46355f" },
+            { "shape": "oval", "size": [6, 4], "at": [-0.6, 4.8], "color": "#fff3cf" },
+            { "shape": "oval", "size": [4, 3.4], "at": [-2.6, 3.8], "color": "#fff3cf" },
+            { "shape": "eye", "size": [3.2, 3.6], "at": [0.6, 1.6], "pupil": 0.55 },
+            { "shape": "eye", "size": [3.2, 3.6], "at": [3.8, 1.3], "pupil": 0.55 },
+            { "shape": "mouth", "size": [3, 1.7], "at": [3.4, -2.2], "color": "#ffb9c4" }
+          ]
+        }
+      ]
+    }
+  ],
+  "script": [
+    { "page": 1, "note": "The first sheep jumps", "do": { "fence": { "at": [47, 9] }, "one": { "at": [25, 9], "eyes": "fence", "mood": "happy" } } },
+    { "page": 2, "do": { "one": { "at": [70, 9], "how": "jump", "arc": 12, "for": 9 } } },
+    { "page": 5, "do": { "text 1": { "at": [62, 41], "size": 0.2, "for": 0 }, "one": { "eyes": "you" } } },
+    { "page": 5, "do": { "text 1": { "size": 1, "how": "spring", "for": 7 } } },
+    { "page": 7, "do": { "two": { "at": [-10, 9], "mood": "happy", "eyes": "fence" } } },
+    { "page": 7, "do": { "two": { "at": [25, 9], "how": "walk", "for": 8 } } },
+    { "page": 11, "do": { "one": { "at": [92, 9], "how": "walk", "for": 6 } } },
+    { "page": 12, "do": { "text 1": { "size": 0.05, "for": 3 } } },
+    { "page": 15, "do": { "text 1": { "show": false } } },
+    { "page": 15, "note": "The second one too", "do": { "two": { "at": [70, 9], "how": "jump", "arc": 12, "for": 9 } } },
+    { "page": 18, "do": { "text 2": { "at": [62, 41], "size": 0.2, "for": 0 }, "two": { "eyes": "you" } } },
+    { "page": 18, "do": { "text 2": { "size": 1, "how": "spring", "for": 7 } } },
+    { "page": 17, "do": { "three": { "at": [-14, 9], "size": 1.08, "mood": "sleepy", "eyes": "right" } } },
+    { "page": 17, "note": "Number three has had a long day", "do": { "three": { "at": [26, 9], "how": "walk", "for": 11 } } },
+    { "page": 24, "do": { "two": { "at": [92, 9], "how": "walk", "for": 6 } } },
+    { "page": 26, "do": { "text 2": { "size": 0.05, "for": 3 } } },
+    { "page": 29, "do": { "text 2": { "show": false } } },
+    { "page": 28, "do": { "three": { "mood": "bored", "eyes": "fence", "for": 2 } } },
+    { "page": 30, "note": "It looks at you", "do": { "three": { "eyes": "you", "for": 2, "parts": { "head": { "turn": -8, "for": 3 } } } } },
+    { "page": 31, "note": "The fence sighs", "do": { "fence": { "mood": "bored", "eyes": "three", "parts": { "face": { "show": true } } } } },
+    { "page": 33, "do": { "fence": { "at": [47, 13.6], "how": "stop", "for": 3, "mood": "strain" } } },
+    { "page": 34, "do": { "fence": { "parts": { "leg 1": { "show": true }, "leg 2": { "show": true } } } } },
+    { "page": 35, "note": "And jumps over the sheep", "do": { "fence": { "at": [8, 13.6], "how": "jump", "arc": 19, "for": 9, "turn": -10 } } },
+    { "page": 37, "do": { "three": { "eyes": "fence", "mood": "shock", "for": 2, "parts": { "head": { "turn": -14, "for": 4 } } } } },
+    { "page": 39, "do": { "text 3": { "at": [62, 41], "size": 0.2, "for": 0 } } },
+    { "page": 39, "do": { "text 3": { "size": 1.2, "how": "spring", "for": 6 } } },
+    {
+      "page": 44,
+      "do": {
+        "fence": { "mood": "smug", "eyes": "you", "turn": 0, "for": 2 },
+        "three": { "mood": "bored", "eyes": "you", "for": 2, "parts": { "head": { "turn": 0, "for": 3 } } }
+      }
+    }
+  ]
+}

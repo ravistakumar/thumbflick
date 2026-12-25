@@ -1,0 +1,309 @@
+{
+  "name": "Not today",
+  "line": "Try again on Friday.",
+  "pages": 38,
+  "style": "pencil",
+  "ink": "#2b2b33",
+  "table": "#ffd21f",
+  "cover": { "color": "#ffd21f", "who": "chick", "page": 19 },
+  "scene": {
+    "color": "#fdfcf7",
+    "back": [
+      { "shape": "line", "points": [[-2, 7], [20, 7.4], [50, 6.8], [74, 7.2]], "thick": 0.45, "color": "#2b2b33" },
+      { "shape": "oval", "size": [34, 3.4], "at": [37, 6.6], "color": "#dedbd0" }
+    ]
+  },
+  "cast": [
+    {
+      "name": "sign",
+      "soft": 0.3,
+      "parts": [
+        {
+          "name": "board",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "box", "size": [1.6, 24], "at": [0, 8], "color": "#c9a06a" },
+            { "shape": "box", "size": [27, 11.5], "at": [0, 22], "color": "#ffd21f" },
+            { "shape": "text", "text": "NOPE", "size": [23, 8], "at": [0, 22], "color": "#2b2b33" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chick",
+      "soft": 0.5,
+      "parts": [
+        { "name": "body", "at": [0, 0], "shapes": [{ "shape": "oval", "size": [15, 16], "at": [0, 6], "color": "#ffd21f" }] },
+        {
+          "name": "head",
+          "on": "body",
+          "at": [0, 9],
+          "shapes": [
+            { "shape": "line", "points": [[0, 7], [-1.6, 10.4]], "thick": 0.7, "color": "#2b2b33" },
+            { "shape": "line", "points": [[0, 7], [1.4, 10.8]], "thick": 0.7, "color": "#2b2b33" },
+            { "shape": "oval", "size": [16.5, 14.5], "at": [0, 1], "color": "#ffd21f" },
+            { "shape": "eye", "size": [4.8, 5.4], "at": [-3.4, 2.4] },
+            { "shape": "eye", "size": [4.8, 5.4], "at": [3.4, 2.4] },
+            { "shape": "oval", "size": [2.6, 1.5], "at": [-6, -1.2], "color": "#ffab8a" },
+            { "shape": "oval", "size": [2.6, 1.5], "at": [6, -1.2], "color": "#ffab8a" }
+          ]
+        },
+        {
+          "name": "beak",
+          "on": "head",
+          "at": [0, -0.8],
+          "shapes": [{ "shape": "triangle", "size": [4.6, 3.2], "at": [0, -0.6], "turn": 180, "color": "#ff8a1f" }]
+        }
+      ]
+    },
+    {
+      "name": "shell",
+      "soft": 0.25,
+      "pivot": [0, 2],
+      "parts": [
+        {
+          "name": "cup",
+          "at": [0, 0],
+          "shapes": [
+            {
+              "shape": "polygon",
+              "points": [
+                [-11, 11],
+                [-8, 13.6],
+                [-5, 10.6],
+                [-2, 13.6],
+                [1, 10.6],
+                [4, 13.6],
+                [7.4, 10.6],
+                [11, 12.6],
+                [10.95, 9.92],
+                [10.27, 7.12],
+                [8.86, 4.6],
+                [6.82, 2.52],
+                [4.3, 1.06],
+                [1.47, 0.3],
+                [-1.47, 0.3],
+                [-4.3, 1.06],
+                [-6.82, 2.52],
+                [-8.86, 4.6],
+                [-10.27, 7.12],
+                [-10.95, 9.92]
+              ],
+              "color": "#ffffff"
+            },
+            { "shape": "oval", "size": [1.6, 1.2], "at": [-5, 6], "color": "#dedbd0" },
+            { "shape": "oval", "size": [1.2, 1], "at": [5.4, 4.6], "color": "#dedbd0" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lid",
+      "soft": 0.25,
+      "pivot": [0, -9],
+      "parts": [
+        {
+          "name": "top",
+          "at": [0, 0],
+          "shapes": [
+            {
+              "shape": "polygon",
+              "points": [
+                [-11, 0],
+                [-8, 2.6],
+                [-5, -0.4],
+                [-2, 2.6],
+                [1, -0.4],
+                [4, 2.6],
+                [7.4, -0.4],
+                [11, 1.6],
+                [10.73, 3.58],
+                [9.86, 7.27],
+                [8.42, 10.55],
+                [6.51, 13.22],
+                [4.22, 15.15],
+                [1.69, 16.21],
+                [-0.93, 16.34],
+                [-3.51, 15.55],
+                [-5.88, 13.86],
+                [-7.91, 11.39],
+                [-9.5, 8.27],
+                [-10.54, 4.68],
+                [-10.99, 0.82]
+              ],
+              "color": "#ffffff"
+            },
+            { "shape": "oval", "size": [1.8, 1.3], "at": [4, 9.6], "color": "#dedbd0" },
+            { "shape": "oval", "size": [1.2, 1], "at": [-3, 12], "color": "#dedbd0" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "egg",
+      "soft": 0.25,
+      "pivot": [0, 2],
+      "parts": [
+        {
+          "name": "shell",
+          "at": [0, 0],
+          "shapes": [
+            {
+              "shape": "polygon",
+              "points": [
+                [11, 11],
+                [10.72, 14.65],
+                [9.91, 18.12],
+                [8.6, 21.23],
+                [6.86, 23.82],
+                [4.77, 25.78],
+                [2.45, 26.99],
+                [0, 27.4],
+                [-2.45, 26.99],
+                [-4.77, 25.78],
+                [-6.86, 23.82],
+                [-8.6, 21.23],
+                [-9.91, 18.12],
+                [-10.72, 14.65],
+                [-11, 11],
+                [-10.78, 8.85],
+                [-9.91, 6.31],
+                [-8.42, 4.06],
+                [-6.42, 2.23],
+                [-4.02, 0.95],
+                [-1.37, 0.28],
+                [1.37, 0.28],
+                [4.02, 0.95],
+                [6.42, 2.23],
+                [8.42, 4.06],
+                [9.91, 6.31],
+                [10.78, 8.85]
+              ],
+              "color": "#ffffff"
+            },
+            { "shape": "oval", "size": [1.8, 1.3], "at": [4, 20.6], "color": "#dedbd0" },
+            { "shape": "oval", "size": [1.2, 1], "at": [-3, 23], "color": "#dedbd0" },
+            { "shape": "oval", "size": [1.6, 1.2], "at": [-5, 6], "color": "#dedbd0" },
+            { "shape": "oval", "size": [1.2, 1], "at": [5.4, 4.6], "color": "#dedbd0" }
+          ]
+        },
+        {
+          "name": "crack",
+          "on": "shell",
+          "at": [0, 11],
+          "hidden": true,
+          "shapes": [
+            { "shape": "line", "points": [[-3.6, 1.4], [-2, 2.6]], "thick": 0.5, "color": "#2b2b33" },
+            { "shape": "line", "points": [[-2, 2.6], [1, -0.4]], "thick": 0.5, "color": "#2b2b33" },
+            { "shape": "line", "points": [[1, -0.4], [4, 2.6]], "thick": 0.5, "color": "#2b2b33" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "drop",
+      "soft": 0.5,
+      "pivot": [0, 2],
+      "parts": [
+        {
+          "name": "water",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "drop", "size": [4, 5.6], "at": [0, 2], "color": "#5cc3f2" },
+            { "shape": "oval", "size": [1, 1.4], "at": [-0.8, 1.2], "color": "#ffffff" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cloud",
+      "soft": 0.6,
+      "pivot": [0, 4],
+      "parts": [
+        {
+          "name": "puff",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "oval", "size": [9, 7], "at": [-7, 3], "color": "#c6cbd4" },
+            { "shape": "oval", "size": [10, 9.6], "at": [-2, 5.4], "color": "#c6cbd4" },
+            { "shape": "oval", "size": [9, 8], "at": [4, 4.6], "color": "#c6cbd4" },
+            { "shape": "oval", "size": [7, 5.6], "at": [8, 2.6], "color": "#c6cbd4" },
+            { "shape": "oval", "size": [17, 5], "at": [0, 2.4], "color": "#c6cbd4" }
+          ]
+        },
+        {
+          "name": "face",
+          "on": "puff",
+          "at": [-1, 4],
+          "shapes": [
+            { "shape": "eye", "size": [3.2, 3.6], "at": [-2.4, 1] },
+            { "shape": "eye", "size": [3.2, 3.6], "at": [2.4, 1] },
+            { "shape": "mouth", "size": [4, 2.2], "at": [0, -1.8], "color": "#2b2b33" }
+          ]
+        }
+      ]
+    }
+  ],
+  "script": [
+    { "page": 1, "note": "An egg", "do": { "egg": { "at": [34, 7] } } },
+    { "page": 2, "note": "Something wants out", "do": { "egg": { "turn": -11, "how": "snap", "for": 4 } } },
+    { "page": 6, "do": { "egg": { "turn": 11, "how": "snap", "for": 4, "parts": { "crack": { "show": true } } } } },
+    {
+      "page": 10,
+      "note": "Pop",
+      "do": {
+        "egg": { "show": false },
+        "shell": { "at": [34, 7], "turn": 11 },
+        "lid": { "at": [36.2, 17.8], "turn": 11 },
+        "chick": { "at": [34, 10], "size": 0.94, "mood": "happy", "eyes": "up" }
+      },
+      "fx": [{ "kind": "lines", "at": [34, 20], "size": 2.4, "for": 5 }]
+    },
+    {
+      "page": 10,
+      "do": {
+        "shell": { "turn": 0, "how": "spring", "for": 5 },
+        "lid": { "at": [34, 32.5], "turn": 0, "how": "spring", "for": 7 },
+        "chick": { "at": [34, 17.5], "how": "spring", "for": 7 }
+      }
+    },
+    {
+      "page": 14,
+      "note": "Hello world",
+      "do": {
+        "chick": { "eyes": "left", "for": 2, "parts": { "head": { "turn": -7, "for": 3 } } },
+        "cloud": { "at": [84, 33], "mood": "smug", "eyes": "left" }
+      }
+    },
+    { "page": 15, "do": { "cloud": { "at": [60, 33], "how": "stop", "for": 6 } } },
+    { "page": 18, "do": { "chick": { "eyes": "cloud", "for": 2, "parts": { "head": { "turn": 8, "for": 3 } } } } },
+    { "page": 20, "do": { "cloud": { "mood": "blow", "eyes": "chick", "size": [1.14, 0.88], "how": "snap", "for": 4 } } },
+    {
+      "page": 23,
+      "note": "One drop",
+      "do": { "cloud": { "size": 1, "how": "spring", "for": 5, "mood": "laugh" }, "drop": { "at": [52, 31], "turn": 60 } }
+    },
+    { "page": 23, "do": { "drop": { "at": [37, 26], "turn": 80, "for": 4, "how": "steady" } } },
+    {
+      "page": 27,
+      "do": { "drop": { "show": false }, "chick": { "mood": "shock", "for": 1, "parts": { "head": { "turn": -12, "how": "spring", "for": 5 } } } },
+      "fx": [{ "kind": "drops", "at": [36, 27], "size": 1.1, "for": 7 }]
+    },
+    { "page": 29, "do": { "chick": { "mood": "bored", "eyes": "you", "for": 2, "parts": { "head": { "turn": 0, "for": 3 } } } } },
+    {
+      "page": 31,
+      "note": "No thank you",
+      "do": { "chick": { "at": [34, 9], "how": "start", "for": 3 }, "lid": { "at": [34, 18], "how": "fall", "for": 3 } }
+    },
+    { "page": 34, "do": { "chick": { "show": false }, "sign": { "at": [34, 16], "size": 0.5, "for": 0 } } },
+    {
+      "page": 34,
+      "do": {
+        "sign": { "at": [34, 20], "size": 1, "how": "spring", "for": 4 },
+        "cloud": { "mood": "sad", "eyes": "sign", "at": [64, 32], "for": 3 },
+        "lid": { "turn": 6, "how": "spring", "for": 4 }
+      },
+      "fx": [{ "kind": "lines", "at": [34, 38], "size": 1.8, "for": 4 }]
+    }
+  ]
+}

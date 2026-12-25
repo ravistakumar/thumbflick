@@ -1,0 +1,174 @@
+{
+  "name": "One small step",
+  "line": "Nobody told him it was full of air.",
+  "pages": 48,
+  "style": "chalk",
+  "table": "#ffb347",
+  "cover": { "color": "#1c2550", "who": "moon", "page": 13 },
+  "scene": {
+    "color": "#1c2550",
+    "back": [
+      { "shape": "star", "size": [2.72, 2.72], "at": [6, 42], "color": "#ffffff" },
+      { "shape": "star", "size": [1.7, 1.7], "at": [17, 33], "color": "#ffffff" },
+      { "shape": "star", "size": [2.04, 2.04], "at": [28, 46], "color": "#ffffff" },
+      { "shape": "star", "size": [2.55, 2.55], "at": [50, 44], "color": "#ffffff" },
+      { "shape": "star", "size": [1.87, 1.87], "at": [66, 36], "color": "#ffffff" },
+      { "shape": "star", "size": [2.72, 2.72], "at": [62, 20], "color": "#ffffff" },
+      { "shape": "star", "size": [2.21, 2.21], "at": [8, 16], "color": "#ffffff" },
+      { "shape": "star", "size": [1.7, 1.7], "at": [20, 7], "color": "#ffffff" },
+      { "shape": "star", "size": [2.04, 2.04], "at": [54, 5], "color": "#ffffff" },
+      { "shape": "star", "size": [1.7, 1.7], "at": [68, 8], "color": "#ffffff" },
+      { "shape": "star", "size": [1.53, 1.53], "at": [41, 38], "color": "#ffffff" },
+      { "shape": "oval", "size": [9, 9], "at": [9, 28], "color": "#4ea3d8" },
+      { "shape": "blob", "points": [[6, 29], [8, 31], [10, 30], [9, 27], [7, 27]], "color": "#7ed08a" }
+    ]
+  },
+  "cast": [
+    {
+      "name": "moon",
+      "soft": 0.7,
+      "pivot": [0, 0],
+      "parts": [
+        {
+          "name": "ball",
+          "at": [0, 0],
+          "shapes": [
+            { "shape": "oval", "size": [32, 32], "at": [0, 0], "color": "#ffe9a8" },
+            { "shape": "oval", "size": [6, 5], "at": [-10, 5], "color": "#f2cf78" },
+            { "shape": "oval", "size": [4, 3.4], "at": [10, -6], "color": "#f2cf78" },
+            { "shape": "oval", "size": [3.4, 3], "at": [9, 8], "color": "#f2cf78" },
+            { "shape": "oval", "size": [5, 3.6], "at": [-6, -10], "color": "#f2cf78" }
+          ]
+        },
+        {
+          "name": "face",
+          "on": "ball",
+          "at": [0, -1],
+          "shapes": [
+            { "shape": "eye", "size": [6, 7], "at": [-4.4, 2] },
+            { "shape": "eye", "size": [6, 7], "at": [4.4, 2] },
+            { "shape": "mouth", "size": [7, 4.6], "at": [0, -5], "color": "#8a3b2a" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flag",
+      "soft": 0.1,
+      "pivot": [0, 0],
+      "parts": [
+        { "name": "pole", "at": [0, 0], "shapes": [{ "shape": "line", "points": [[0, -1], [0, 15]], "thick": 0.9, "color": "#e8ecff" }] },
+        {
+          "name": "cloth",
+          "on": "pole",
+          "at": [0, 12.2],
+          "loose": 0.8,
+          "shapes": [
+            { "shape": "blob", "points": [[0, 3], [4, 3.6], [9, 2.6], [9, -2], [4.4, -1.4], [0, -2.6]], "color": "#ff5d6c" },
+            { "shape": "heart", "size": [3, 2.8], "at": [4.4, 0.7], "color": "#ffffff" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "astro",
+      "soft": 0.4,
+      "pivot": [0, 7],
+      "parts": [
+        { "name": "pack", "on": "suit", "at": [-3.6, 0.6], "shapes": [{ "shape": "box", "size": [3.6, 6.6], "at": [0, 0], "color": "#9fb0d9" }] },
+        {
+          "name": "leg 1",
+          "on": "suit",
+          "at": [-1.6, -2.6],
+          "limb": { "to": [-1.8, 0.8], "thick": 2.6, "color": "#f4f6ff", "leg": true },
+          "shapes": [{ "shape": "oval", "size": [3.6, 2], "at": [0.4, 0], "color": "#9fb0d9" }]
+        },
+        {
+          "name": "leg 2",
+          "on": "suit",
+          "at": [1.6, -2.6],
+          "limb": { "to": [1.9, 0.8], "thick": 2.6, "color": "#f4f6ff", "leg": true },
+          "shapes": [{ "shape": "oval", "size": [3.6, 2], "at": [0.4, 0], "color": "#9fb0d9" }]
+        },
+        {
+          "name": "suit",
+          "at": [0, 5.6],
+          "shapes": [
+            { "shape": "box", "size": [7, 7.4], "at": [0, 0], "color": "#f4f6ff" },
+            { "shape": "box", "size": [2.8, 1.8], "at": [0.4, 0.6], "color": "#ff5d6c" }
+          ]
+        },
+        {
+          "name": "head",
+          "on": "suit",
+          "at": [0, 3.4],
+          "loose": 0.1,
+          "shapes": [
+            { "shape": "oval", "size": [11.6, 11], "at": [0, 4.4], "color": "#f4f6ff" },
+            { "shape": "oval", "size": [9.4, 7.6], "at": [0.6, 4.2], "color": "#7fd6e8", "edge": true },
+            { "shape": "eye", "size": [3.2, 3.8], "at": [-1.2, 4.9] },
+            { "shape": "eye", "size": [3.2, 3.8], "at": [2.6, 4.9] },
+            { "shape": "mouth", "size": [2.8, 1.6], "at": [0.7, 2], "color": "#141a2b" }
+          ]
+        },
+        {
+          "name": "arm",
+          "on": "suit",
+          "at": [3, 1.6],
+          "limb": { "to": [7, 3.4], "thick": 2.4, "bend": -1, "color": "#f4f6ff" },
+          "shapes": [{ "shape": "oval", "size": [3, 3], "at": [0, 0], "color": "#ff5d6c" }]
+        }
+      ]
+    }
+  ],
+  "script": [
+    {
+      "page": 1,
+      "note": "A brave man with a flag",
+      "do": {
+        "moon": { "at": [37, 9], "mood": "asleep" },
+        "astro": { "at": [32, 24], "mood": "happy", "eyes": "you", "parts": { "arm": { "reach": [7.5, 6] } } },
+        "flag": { "with": "astro.arm", "at": [0, -1], "turn": 48 }
+      }
+    },
+    { "page": 3, "do": { "astro": { "at": [32, 24], "how": "jump", "arc": 3, "for": 7 } } },
+    {
+      "page": 10,
+      "note": "Stab",
+      "do": { "flag": { "turn": 4, "for": 3 }, "astro": { "mood": "smug", "for": 3, "parts": { "arm": { "reach": [7.4, 3], "how": "fall", "for": 3 } } } }
+    },
+    {
+      "page": 13,
+      "note": "The moon wakes up",
+      "do": { "moon": { "mood": "shock", "eyes": "up", "for": 2, "size": [1.08, 0.94], "how": "snap" }, "astro": { "eyes": "down", "for": 2 } },
+      "fx": [{ "kind": "lines", "at": [40, 25], "for": 5 }]
+    },
+    {
+      "page": 16,
+      "do": { "astro": { "mood": "shock", "for": 2, "eyes": "moon" }, "moon": { "mood": "scared", "eyes": "you" } },
+      "fx": [{ "kind": "smoke", "at": [40, 25], "for": 7 }]
+    },
+    {
+      "page": 18,
+      "note": "Pffffft",
+      "do": { "moon": { "at": [13, 13], "turn": 70, "size": 0.7, "for": 6 }, "astro": { "at": [32, 20], "for": 8 } },
+      "fx": [{ "kind": "smoke", "at": "moon", "size": 1.2, "for": 8 }]
+    },
+    { "page": 24, "do": { "moon": { "at": [58, 9], "turn": -40, "size": 0.54, "for": 5 } } },
+    { "page": 29, "do": { "moon": { "at": [65, 40], "turn": -130, "size": 0.42, "for": 4 } }, "fx": [{ "kind": "smoke", "at": "moon", "for": 9 }] },
+    { "page": 33, "do": { "moon": { "at": [64, 12], "turn": -240, "size": 0.4, "for": 3 } } },
+    { "page": 36, "do": { "moon": { "at": [65, 57], "turn": -330, "size": 0.34, "for": 5 } } },
+    { "page": 22, "do": { "astro": { "eyes": "moon", "for": 2 } } },
+    { "page": 38, "note": "Silence", "do": { "astro": { "mood": "bored", "eyes": "you", "for": 3 } } },
+    { "page": 41, "do": { "moon": { "at": [32.4, 62], "turn": -360, "size": [0.42, 0.3], "for": 0, "how": "cut", "mood": "asleep" } } },
+    { "page": 41, "note": "Plop", "do": { "moon": { "at": [32.6, 42], "how": "fall", "for": 3 } } },
+    {
+      "page": 44,
+      "do": {
+        "astro": { "at": [32, 17], "how": "spring", "for": 5, "parts": { "head": { "size": [1.06, 0.92], "how": "spring" } } },
+        "moon": { "at": [32.6, 39], "how": "spring", "for": 5 }
+      },
+      "fx": [{ "kind": "stars", "at": [33, 40], "for": 5 }]
+    }
+  ]
+}
