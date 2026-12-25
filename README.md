@@ -2,6 +2,8 @@
 
 **Ask any AI for a tiny cartoon. Print it, clip it, and flip it with your thumb.**
 
+**[Open thumbflick](https://ravistakumar.github.io/thumbflick/)** on your phone or computer. Nothing to install, no account.
+
 ![A paper flipbook flicks past a thumb. A cat pushes a cup off a table and laughs. The cup comes back with three friends, and they push the cat off the table](docs/demo.gif)
 
 Your AI is good at jokes and bad at animation. Ask it for a flipbook and you get twelve stiff pictures that don't match. So thumbflick splits the job. The AI draws a few characters from simple shapes and writes a short script: who goes where on which page, and what goes wrong. thumbflick draws every page in between, with winding up, curves, squash and stretch, and ears that swing after the head. Then it checks that your eye can follow it, and prints it.
@@ -10,12 +12,12 @@ A cat, a cup, and the cup's friends. A candle that blows back. Sheep number thre
 
 ## Make one
 
-1. Open [`thumbflick.html`](thumbflick.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open thumbflick](https://ravistakumar.github.io/thumbflick/).
 2. Say what should happen and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back and press **Flip it**. Drag to go slowly, forwards and backwards.
 4. Print it. The first page shows how to cut and clip it.
 
-thumbflick itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+The whole app is one file, so you can also keep it: open [`thumbflick.html`](thumbflick.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. thumbflick itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ![The thumbflick page: a flipbook held by a big clip, with a cartoon thumb at its edge, and a birthday kid with cream on the face who looks at a very happy candle](docs/page.png)
 
@@ -98,6 +100,7 @@ The full format is in the [guide the AI reads](skills/thumbflick/SKILL.md), and 
 - **What does it check?** That no part comes off its character, that nothing jumps too far between two pages, that something always happens, and that nobody plays outside the picture. If something is wrong, the page says on which page and writes a fix request for your AI.
 - **Is the order of the pages really right?** An automatic test reads the print, cuts it along the lines on screen, piles up the cards as the steps say, and checks that the pages run from 1 to the end.
 - **Why is the left edge empty?** The clip and your hand need it. Nothing in the cartoon ever goes there.
+- **How sure is it?** The print is checked by software. Nobody has clipped and flipped a real one yet. If yours goes wrong, please [open an issue](https://github.com/ravistakumar/thumbflick/issues) with a photo.
 
 ## Licence
 
