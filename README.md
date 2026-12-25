@@ -17,7 +17,7 @@ A cat, a cup, and the cup's friends. A candle that blows back. Sheep number thre
 
 thumbflick itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![The thumbflick page: a flipbook held by a big clip, with a cartoon thumb at its edge, and a burnt birthday kid who looks at a very happy candle](docs/page.png)
+![The thumbflick page: a flipbook held by a big clip, with a cartoon thumb at its edge, and a birthday kid with cream on the face who looks at a very happy candle](docs/page.png)
 
 ## Making it for real
 
