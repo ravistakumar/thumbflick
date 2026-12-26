@@ -27,7 +27,7 @@ export function ease(how, u) {
 // What each mood does to the eyes and the mouth.
 const FACE = { lid: 0, tilt: 0, low: 0, big: 1, pupil: 1, curve: 0.3, open: 0, wide: 1, side: 0, teeth: 0 };
 export const FACES = {
-  calm: {}, happy: { low: 0.3, curve: 1, open: 0.35, wide: 1.1 }, laugh: { lid: 0.38, low: 0.62, curve: 1, open: 0.95, wide: 1.25 }, smug: { lid: 0.48, low: 0.16, curve: 0.75, wide: 0.9, side: 0.6 },
+  calm: {}, smile: { curve: 1.1, wide: 1.05 }, happy: { low: 0.3, curve: 1, open: 0.35, wide: 1.1 }, laugh: { lid: 0.38, low: 0.62, curve: 1, open: 0.95, wide: 1.25 }, smug: { lid: 0.48, low: 0.16, curve: 0.75, wide: 0.9, side: 0.6 },
   bored: { lid: 0.52, curve: -0.05, wide: 0.9 }, sleepy: { lid: 0.76, curve: 0.05, open: 0.12, wide: 0.5 }, asleep: { lid: 1, curve: 0.3, wide: 0.6 }, sad: { lid: 0.18, tilt: -22, curve: -0.9 }, angry: { lid: 0.32, tilt: 26, curve: -0.8, wide: 1.05 },
   shock: { big: 1.28, pupil: 0.55, curve: 0, open: 1, wide: 0.62 }, scared: { big: 1.18, pupil: 0.45, tilt: -10, curve: -0.7, open: 0.4, wide: 1.15, teeth: 1 }, strain: { lid: 0.34, low: 0.36, tilt: 18, curve: -0.35, open: 0.4, wide: 1.25, teeth: 1 },
   blow: { lid: 0.3, low: 0.1, curve: 0, open: 0.5, wide: 0.32 }, chew: { low: 0.25, curve: 0.15, open: 0.1, wide: 0.7, side: 0.5 },

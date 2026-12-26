@@ -6,11 +6,13 @@ import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
 import { Scene } from "./scene.js";
 import { wake, mute, isMuted, tape, flick, slap, ting, tune } from "./sound.js";
 import { copyNow, send, shelfOf, chatTrip } from "./trip.js";
+import { drawnBy } from "../core/doodle.js";
+import { drawingRoom, tiny } from "./pad.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, RATE = 12;
 let current = null, movie = null, scene = null, problems = [], failed = null, link = "", film = null;
-let pos = 0, goal = 0, run = null, held = null, rush = 0, clock = 0, wait = 0, shown = "", thumb = 1;
+let pos = 0, goal = 0, run = null, held = null, rush = 0, clock = 0, wait = 0, shown = "", thumb = 1, making = false, gift = false, guest = false, tip = "", was = null;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("thumbflick");
@@ -25,16 +27,16 @@ const OPEN = 0.45, LOOK = 0.8, SPEED_UP = 0.4;
 const riffle = (t, last, rate = RATE) => { if (t < OPEN) return 1 - (1 - t / OPEN) ** 2; if (t < LOOK) return 1; const u = t - LOOK; return Math.min(last, 1 + (u < SPEED_UP ? (rate * u * u) / 2 / SPEED_UP : rate * (u - SPEED_UP / 2))); };
 const last = () => movie.book.pages, end = () => movie.book.pages + 1;
 function flip(way = 1) {
-  if (film || !movie) return; wake(); held = null;
+  if (film || !movie) return; wake(); held = null; if (gift) { gift = false; document.body.classList.remove("gift"); } if (making) { maker.next(); }
   if (way > 0) run = pos > 0.5 ? { back: true, speed: 75, to: 0, then: true } : { t: 0 }; else run = { back: true, speed: RATE, to: pos < 1.5 ? 0 : 1, first: pos < 1.5 ? last() : null };
   if (run.first) { pos = goal = run.first; scene?.settle(pos); run.to = 1; }
   news();
 }
 const note = (n) => movie.book.script.filter((b) => b.note && b.page <= n).at(-1)?.note ?? "";
 function news() {
-  const n = Math.round(pos), text = n < 1 ? (movie.book.line || "Drag to flip it slowly") : n > last() ? "Drag back to see it again" : `${n} of ${last()}${note(n) ? `: ${note(n)}` : ""}`;
+  document.body.classList.toggle("flipping", !!run && !run.back); const n = Math.round(pos), text = making && maker.tab === "draw" ? "" : n < 1 ? (movie.book.line || "Drag to flip it slowly") : n > last() ? "Drag back to see it again" : `${n} of ${last()}${note(n) ? `: ${note(n)}` : ""}`;
   if (text !== shown) { shown = text; $("news").textContent = text; $("grab").setAttribute("aria-valuenow", String(n)); $("grab").setAttribute("aria-valuetext", text); }
-  const word = run && !run.back ? "Flipping" : n >= last() ? (innerWidth > 820 ? "Flip it again" : "Again") : "Flip it"; if ($("go").textContent !== word) $("go").textContent = word;
+  const word = gift ? "Open it" : run && !run.back ? "Again" : n >= last() ? (innerWidth > 820 ? "Flip it again" : "Again") : "Flip it"; if ($("go").textContent !== word) $("go").textContent = word;
 }
 $("go").onclick = () => flip(1); $("back").onclick = () => flip(-1);
 
@@ -47,7 +49,7 @@ grab.addEventListener("keydown", (e) => { if (film || !movie) return; const by =
 
 // Plays the sound for every page that has just turned.
 let spoke = 0; function rustle(was, now, quick, all) { if (Math.floor(was + 0.35) !== Math.floor(now + 0.35) && clock - spoke > 0.022) { spoke = clock; flick(quick, now / all); } }
-function area() { const w = canvas.clientWidth, h = canvas.clientHeight, side = innerWidth > 820; return side ? [392 + 24, Math.max(130, $("news").getBoundingClientRect().bottom + 6), w - 24, h - 172] : [6, $("news").offsetTop + $("news").offsetHeight + $("words").offsetTop + 8, w - 6, h - 156]; }
+function area() { const w = canvas.clientWidth, h = canvas.clientHeight, side = innerWidth > 820, low = making ? $("controls").offsetTop - 8 : side ? h - 172 : h - 156; return side ? [(guest ? 0 : 392) + 24, Math.max(making ? 90 : 130, $("news").getBoundingClientRect().bottom + 6), w - 24, low] : [6, $("news").offsetTop + $("news").offsetHeight + $("words").offsetTop + 8, w - 6, low]; }
 let before = 0;
 function tick(now) {
   const dt = Math.min(0.05, (now - before) / 1000 || 0); before = now; clock += dt;
@@ -60,13 +62,13 @@ function tick(now) {
     else { const d = goal - pos, most = (held ? 60 : Math.max(5, Math.abs(d) * 8)) * dt; pos += Math.max(-most, Math.min(most, d)); }
     rustle(was, pos, !!run, end()); rush += (Math.min(1, Math.abs(pos - was) / Math.max(dt, 0.001) / 14) - rush) * Math.min(1, dt * 9); scene.move(pos, dt); if (pos !== was || !shown) news(); else if (!run) news();
     const dots = Math.min(2, devicePixelRatio || 1), w = Math.round(canvas.clientWidth * dots), h = Math.round(canvas.clientHeight * dots); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const a = area(), g = grab.style; thumb += ((pos > last() + 0.5 ? 0 : 1) - thumb) * Math.min(1, dt * 6); scene.draw(pos, { area: a, dots, table: current.table, rush, thumb, time: clock }); g.left = `${a[0]}px`; g.top = `${a[1]}px`; g.width = `${a[2] - a[0]}px`; g.height = `${Math.max(40, a[3] - a[1])}px`;
+    const a = area(), g = grab.style; if (!$("pad").hidden) { const z = Math.min(a[2] - a[0] - 12, ((a[3] - a[1] - 6) * 48) / 40), q = $("pad").style, l = `${(a[0] + a[2] - z) / 2}px`; if (q.width !== `${z}px` || q.left !== l || q.top !== `${a[1]}px`) { q.left = l; q.top = `${a[1]}px`; q.width = `${z}px`; q.height = `${(z * 40) / 48}px`; maker.paint(); } } thumb += ((pos > last() + 0.5 ? 0 : 1) - thumb) * Math.min(1, dt * 6); scene.draw(pos, { area: a, dots, table: current.table, rush, thumb, time: clock }); g.left = `${a[0]}px`; g.top = `${a[1]}px`; g.width = `${a[2] - a[0]}px`; g.height = `${Math.max(40, a[3] - a[1])}px`;
   }
   requestAnimationFrame(tick);
 }
 const pale = (c) => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 3 + ((n >> 8) & 255) * 6 + (n & 255)) / 2550 > 0.45; };
 
-function open(input, { key = null, shared = false } = {}) {
+function open(input, { key = null, shared = false, own: agent = false } = {}) {
   let book, next, report;
   try { book = parseRecipe(input); next = animate(book); report = judge(next); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
@@ -76,7 +78,7 @@ function open(input, { key = null, shared = false } = {}) {
   for (const b of $("shelf").querySelectorAll("button")) b.setAttribute("aria-current", String(b.dataset.key === key)); document.documentElement.style.setProperty("--on", pale(current.table) ? "#1b1b22" : "#ffffff"); document.documentElement.style.setProperty("--table", current.table);
   $("title").textContent = current.name; document.title = `${current.name}, a thumbflick cartoon`; canvas.setAttribute("aria-label", `A flipbook: ${current.name}. ${current.line} ${book.script.map((b) => b.note).filter(Boolean).join(". ")}`); grab.setAttribute("aria-valuemax", String(end()));
   $("facts").textContent = `${current.pages} pages, a cover and a back on ${sheetCount(movie)} sheets, for A4 or Letter. The first page shows how.`;
-  pos = goal = 0; run = null; rush = 0; wait = calm ? 0 : 0.5; news(); makeLink(); return true;
+  pos = goal = 0; run = null; rush = 0; gift = shared && report.works && !agent; visit(gift); document.body.classList.toggle("gift", gift); { const by = drawnBy(current.line); $("gifted").textContent = by ? `${by} drew this for you` : by === "" ? "Someone drew this for you" : "Someone sent you a flipbook"; } $("send").hidden = true; wait = calm || gift ? 0 : 0.5; news(); makeLink(); return true;
 }
 
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "My dog Biscuit chases his tail and catches it. It is not his tail.", change: "Make the cat a penguin, and let the cup win" };
@@ -129,8 +131,8 @@ $("film").onclick = async () => {
       fast += (Math.min(1, Math.abs(at - was) / Math.max(dt, 0.001) / 14) - fast) * Math.min(1, dt * 9); set.move(at, dt);
       const late = t > AGAIN; set.draw(at, { area: [20, late ? 190 : 210, 1060, late ? 925 : 1010], table: recipe.table, rush: fast, time: t, close: true, sway: Math.sin(t * 0.5) * 0.05 }); x.drawImage(g, 0, 0);
       if (t > SHEETS && t < AGAIN) { const k = Math.min(1, (t - SHEETS) * 5, (AGAIN - t) * 5); x.globalAlpha = k; x.fillStyle = recipe.table; x.fillRect(0, 0, 1080, 1080); prints.forEach((p, i) => { x.save(); x.translate(540 + (i - (prints.length - 1) / 2) * 250, 620 + (1 - k) * 60); x.rotate((i - 1) * 0.07); const h = 720, w = (h * 190) / 262; x.fillStyle = "#1b1b22"; x.fillRect(-w / 2 - 12, -h / 2 - 12, w + 24, h + 24); x.fillStyle = "#fff"; x.fillRect(-w / 2 - 9, -h / 2 - 9, w + 18, h + 18); x.drawImage(p, -w / 2, -h / 2, w, h); x.restore(); }); x.globalAlpha = 1; }
-      if (t < BACK) caption(x, "An AI wrote this flipbook", 130, 88, ink); else if (t < SHEETS) caption(x, `It prints as ${N + 2} little pages`, 130, 88, ink); else if (t < AGAIN) caption(x, "Print it. Cut it. Clip it.", 130, 88, ink); else caption(x, recipe.name, 130, 100, ink);
-      if (t > AGAIN) { x.fillStyle = "#1b1b22"; x.fillRect(0, 944, 1080, 136); caption(x, "Ask any AI for yours, then print it: thumbflick", 1030, 54, "#c5f04a"); }
+      if (t < BACK) caption(x, drawnBy(recipe.line) !== null ? "I drew this, and it came alive" : "An AI wrote this flipbook", 130, 88, ink); else if (t < SHEETS) caption(x, `It prints as ${N + 2} little pages`, 130, 88, ink); else if (t < AGAIN) caption(x, "Print it. Cut it. Clip it.", 130, 88, ink); else caption(x, recipe.name, 130, 100, ink);
+      if (t > AGAIN) { x.fillStyle = "#1b1b22"; x.fillRect(0, 944, 1080, 136); caption(x, drawnBy(recipe.line) !== null ? "Draw yours, then print it: thumbflick" : "Ask any AI for yours, then print it: thumbflick", 1030, 54, "#c5f04a"); }
       reel.getContext("2d").drawImage(c, 0, 0, 540, 540); const side = innerWidth > 820 ? 392 : 0, z = Math.min(innerWidth - side, canvas.clientHeight) * 0.86; Object.assign(reel.style, { width: `${z}px`, height: `${z}px`, left: `${side + (innerWidth - side - z) / 2}px`, top: `${(canvas.clientHeight - z) / 2}px` });
       $("film").textContent = `Stop filming (${Math.ceil(Math.max(0, END - t))} s)`; if (t > END && rec.state === "recording") rec.stop();
     },
@@ -163,20 +165,35 @@ function showMine(now = "") {
   $("shelf").querySelectorAll("[data-mine]").forEach((b) => b.remove()); $("forget").hidden = !kept.list().length && !kept.wish;
   const at = $("shelf").querySelector("button:not(#begin)"); if (now) for (const b of $("shelf").querySelectorAll("button")) b.setAttribute("aria-current", "false");
   kept.list().filter((o) => typeof o.text === "string" && typeof o.name === "string").forEach((o, i) => {
-    const b = document.createElement("button"); b.dataset.key = b.dataset.mine = `mine${i}`; b.title = o.name; b.setAttribute("aria-label", o.name); b.append(Object.assign(document.createElement("span"), { textContent: "⭐" })); b.append(false ? o.name : Object.assign(document.createElement("small"), { textContent: o.name }));
+    const b = document.createElement("button"); b.dataset.key = b.dataset.mine = `mine${i}`; b.title = o.name; b.setAttribute("aria-label", o.name); if (o.drawing?.marks?.length) { b.classList.add("mini"); b.append(tiny(o.drawing.marks)); } else b.append(Object.assign(document.createElement("span"), { textContent: "⭐" }), Object.assign(document.createElement("small"), { textContent: o.name }));
     b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
   });
 }
-$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { const mid = making; if (mid) { maker.done(); make(false); } kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(mid); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; wake(); history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); }; $("shelf").append(b);
 }
+// Your own drawing. A friend's visit shows the closed book and one button.
+function visit(on) { guest = on; document.body.classList.toggle("guest", on); $("mine").textContent = on || !drawn() ? "Draw your own" : "Edit"; }
+const drawn = () => { const n = $("shelf").querySelector("[aria-current=true]")?.dataset.mine?.slice(4); return n === undefined ? null : kept.list()[n]?.drawing ?? null; };
+function make(on) { making = on; document.body.classList.toggle("making", on); if (on) { $("send").hidden = true; } else $("what").textContent = WHAT; shown = null; $("done").textContent = "Done"; }
+const WHAT = $("what").textContent, maker = drawingRoom({ box: $("bench"), pad: $("pad"), say: toast, hint: (t) => { $("what").textContent = t; shown = null; $("done").textContent = maker.tab === "draw" ? "Make it move" : "Done"; }, show(r, at) {
+  open(r); wait = at ? 0 : 0.15; if (at === "end") run = { t: LOOK + SPEED_UP / 2 + (last() - 15) / RATE }; // the words come at the end
+} });
+$("mine").onclick = $("mine2").onclick = () => { if (film || making) return; wake(); if (innerWidth <= 820) scrollTo({ top: 0 }); const old = guest ? null : drawn(); was = { recipe: current, key: $("shelf").querySelector("[aria-current=true]")?.dataset.key ?? null }; gift = false; document.body.classList.remove("gift"); visit(false); run = null; wait = 0; pos = goal = 0; scene?.settle(0); make(true); maker.start(old); };
+$("done").onclick = () => { if (maker.tab === "draw") { maker.next(); return; } finish(); };
+function finish() {
+  const r = maker.done(); make(false); if (!r) { open(was.recipe, { key: was.key }); return; }
+  open(r.recipe); kept.keep({ name: current.name, text: JSON.stringify(plain(parseRecipe(current))), drawing: r.drawing }); history.replaceState(null, "", location.pathname + location.search); showMine("mine0"); $("mine").textContent = "Edit"; $("send").hidden = false;
+}
+$("send").onclick = () => $("share").onclick();
 try { scene = new Scene(canvas); } catch (e) { console.error(e); $("film").hidden = true; toast("This browser can't show the book in 3D. You can still print it."); }
 canvas.addEventListener("webglcontextlost", (e) => e.preventDefault()); canvas.addEventListener("webglcontextrestored", () => { scene = new Scene(canvas); if (movie) { scene.show(movie); scene.settle(pos); } });
 showMine();
 const given = $("book-recipe"); // set when an AI agent saved this page with a book inside
-if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true }))) open(r, { key }); if (location.hash.startsWith("#book=")) brokenLink(); }
-$("mine").onclick = () => $("panel").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true, own: true }))) open(r, { key }); if (location.hash.startsWith("#book=")) brokenLink(); }
+
+addEventListener("click", () => $("toast").classList.remove("on"), true); // a message never covers what comes next
 requestAnimationFrame(tick);
-window.thumbflick = { get movie() { return movie; }, get pos() { return pos; }, get scene() { return scene; }, go(p) { run = null; wait = 0; pos = goal = p; scene.settle(p); }, flip, sheets };
+window.thumbflick = { get movie() { return movie; }, get pos() { return pos; }, get recipe() { return current; }, get scene() { return scene; }, go(p) { run = null; wait = 0; pos = goal = p; scene.settle(p); }, flip, sheets };

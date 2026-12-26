@@ -1,6 +1,6 @@
 # thumbflick
 
-**Ask any AI for a tiny cartoon. Print it, clip it, and flip it with your thumb.**
+**Draw somebody, and it comes alive in a tiny flipbook. Or ask any AI for a cartoon. Send it, or print it and flip it with your thumb.**
 
 **[Open thumbflick](https://ravistakumar.github.io/thumbflick/)** on your phone or computer. Nothing to install, no account.
 
@@ -12,11 +12,15 @@ Your AI is good at jokes and bad at animation. Ask it for a flipbook and you get
 
 A cat, a cup, and the cup's friends. A candle that blows back. Sheep number three, who has had a long day.
 
-## Make one
+## Draw one with your finger
+
+Press **Draw your own**. Draw a body, tap where the eyes go, and add a mouth and legs. Press **Make it move** and pick what happens: it hops about, blasts off, falls in love, gets a fright, grows huge or has babies. Choose a place, write a few words for the last page, put your name on it, and press **Send it**. Your friend gets a closed book to open. No AI needed, and you can print it like any other.
+
+## Ask an AI for one
 
 1. [Open thumbflick](https://ravistakumar.github.io/thumbflick/).
 2. Say what should happen and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
-3. Come back, press **Paste the answer** and it starts to flip. Press **Flip it** to see it again. Drag to go slowly, forwards and backwards.
+3. Come back, press **Paste the answer** and it starts to flip. Press **Again** to see it once more. Drag to go slowly, forwards and backwards.
 4. Press **Print it**. The first page shows how to cut and clip it.
 
 The whole app is one file, so you can also keep it: open [`thumbflick.html`](thumbflick.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. thumbflick itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.

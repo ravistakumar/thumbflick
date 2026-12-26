@@ -8,7 +8,7 @@ export const HIGH = 50;
 export const LENGTHS = [38, 48, 58]; // these fill 4, 5 or 6 sheets, together with the cover and the back
 export const STYLES = ["ink", "flat", "pencil", "chalk"];
 export const WAYS = ["soft", "steady", "start", "stop", "snap", "spring", "fall", "bounce", "jump", "hop", "walk", "cut"];
-export const MOODS = ["calm", "happy", "laugh", "smug", "bored", "sleepy", "asleep", "sad", "angry", "shock", "scared", "strain", "blow", "chew"];
+export const MOODS = ["calm", "smile", "happy", "laugh", "smug", "bored", "sleepy", "asleep", "sad", "angry", "shock", "scared", "strain", "blow", "chew"];
 export const EFFECTS = ["dust", "stars", "drops", "hearts", "bits", "zzz", "smoke", "lines", "rain", "wind", "fire"];
 export const LIMIT = { cast: 12, parts: 24, shapes: 40, all: 420, points: 2200, script: 80, deep: 6, fx: 60 };
 

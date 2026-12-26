@@ -79,21 +79,52 @@ button:hover { background: #fff; }
 #shelf [data-mine] { background: #fffdf5; color: #1d1a22; border: 2px solid #0000; -webkit-mask: none; mask: none; outline: 0; } #shelf [data-mine][aria-current=true] { border-color: #16181d; background: #fffdf5; color: #1d1a22; box-shadow: none; } #shelf [data-mine] span { font-size: 20px; } #shelf [data-mine] small { width: auto; padding: 0; font-size: 13px; }
 @media (max-width: 820px) { #shelf { padding-left: 10px; padding-right: 10px; } }
 @media (max-width: 820px) { .away #toast { bottom: 96px; } }
+
+/* draw your own */
+#mine, #done, #send { display: block; background: #fff; min-height: 62px; font-size: 22px; white-space: nowrap; } #done, #send { background: var(--ink); color: var(--lime); } #done { display: none; } .making #done { display: block; } .making #mine, .making #back, .making #shelf, .making #grab, .drawing #go { display: none; } .making #go { background: #fff; color: var(--ink); } #mine2 { width: 100%; margin-top: 12px; font-size: 22px; min-height: 52px; } #send:not([hidden]) ~ #x, body:has(#send:not([hidden])) #go { background: #fff; color: var(--ink); } #gifted { display: none; font-size: 22px; font-weight: 600; margin-bottom: 6px; } .gift #gifted { display: block; } .gift #news, .gift #back, .gift #mine { visibility: hidden; } .gift #mine, .gift #back { display: none; }
+.guest #panel, .guest #shelf, .guest #what { display: none !important; } @media (min-width: 821px) { .guest #words, .guest #controls { left: 0; } }
+#pad { position: fixed; z-index: 1; background: #fff; border: 2px solid var(--ink); box-shadow: 0 10px 30px #0003; touch-action: none; cursor: crosshair; } .making #title { display: none; } .making #what { display: block; font: 800 30px/1.1 var(--slim); margin: 0; } .making #news { font-size: 18px; margin-top: 4px; }
+#bench { position: fixed; z-index: 2; left: calc(50% + 196px); transform: translateX(-50%); bottom: 14px; width: min(640px, calc(100vw - 430px)); background: #fffdf5fc; border: 2px solid var(--ink); } .making #controls { bottom: 214px; } .making #controls button { min-height: 50px; font-size: 20px; padding: 6px 20px; min-width: 0; } .making #sound { width: 50px; height: 50px; min-height: 0; padding: 10px !important; }
+#bench .tabs { display: flex; border-bottom: 2px solid var(--ink); } #bench .tabs button { flex: 1; border: 0; min-height: 46px; font-size: 18px; padding: 4px; } #bench .tabs span { margin-right: 6px; } #bench .tabs [aria-selected=true] { background: var(--ink); color: var(--lime); }
+#bench .tray { height: 132px; padding: 8px; display: flex; flex-direction: column; justify-content: center; gap: 8px; } #bench .row { margin: 0; gap: 6px; } #bench .row button { flex: 1 1 0; min-width: 0; padding: 2px; border-color: #1b1b2226; } #bench .row button[aria-pressed=true] { border: 3px solid var(--ink); background: #fff; }
+#bench .tool, #bench .pick { min-height: 60px; } #bench .tool span, #bench .pick span { display: block; font: 24px/1.15 system-ui; } #bench small { display: block; font-size: 14px; line-height: 1.05; } #bench .undo:disabled { opacity: .35; } #bench .color { min-height: 40px; border: 2px solid #1b1b2240; } #bench .color[aria-pressed=true] { border: 4px solid var(--ink) !important; outline: 2px solid #fff; outline-offset: -7px; background: inherit; } #bench .place .pick { background: var(--light); } #bench .place .pick, #bench .place .pick[aria-pressed=true] { background: var(--light) !important; } #bench .place .pick:nth-child(3) small { color: #fff; } #bench .pick { min-height: 84px !important; }
+#bench .names { flex-direction: column; } #bench input { font: 600 17px/1.2 inherit; font-family: inherit; height: 48px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 0; background: #fff; width: 100%; flex: none; }
+@media (max-width: 820px) { #mine2 { display: none; } #mine, #send, #done { min-height: 56px; font-size: 20px; padding: 8px 14px; } #pad { position: absolute; } #bench { position: absolute; left: 0; right: 0; width: auto; transform: none; bottom: auto; top: calc(88svh - 186px); border-width: 2px 0; } .making #controls { bottom: auto; top: calc(88svh - 246px); } .making #what { font-size: 24px; } .making #words { top: 10px; } #bench .stories, #bench .pics { gap: 4px; } #bench .story .pics, #bench .place .pics { flex-wrap: wrap; } #bench .story .pick { flex: 0 0 calc(33.3% - 3px) !important; min-height: 56px !important; } #bench .story .pick span { font-size: 20px; } #bench .color { min-height: 36px; } #bench .colors { gap: 3px; } .guest #controls { top: calc(88svh - 100px); } }
+@media (max-width: 350px) { #mine, #send, #go { font-size: 18px; padding: 8px 10px; } }
+#panel h3 { font-size: 20px; margin-bottom: 8px; } #panel h3 i { font-style: normal; margin-right: 7px; } #trouble h3 { font-size: 18px; margin: 0; } .or { border-top: 2px solid var(--ink); padding-top: 18px; font-size: 25px; }
+.flipping #go { background: #fff; color: var(--ink); } .flipping:not(.making) #mine { background: var(--ink); color: var(--lime); } body.flipping:has(#send:not([hidden])) #mine { background: #fff; color: var(--ink); }
+#bench .tool span { height: 30px; } #bench .tool:first-child span { font-size: 16px; line-height: 26px; } #bench label { display: flex; align-items: center; gap: 10px; font: 800 17px/1 var(--slim); } #bench label input { flex: 1; width: auto; min-width: 0; } #bench label { white-space: nowrap; } #shelf .mini { padding: 2px; } #shelf .mini canvas { width: 100%; display: block; }
+@media (max-width: 820px) { #toast { bottom: calc(12svh + 128px); } #shelf .mini { width: 47px; } #bench .names input { flex: 1; } }
+.drawing #stage { opacity: 0; } #shelf .mini canvas { width: 100%; height: 100%; object-fit: contain; } .making #panel { opacity: .5; } .making #panel:hover, .making #panel:focus-within { opacity: 1; } #bench .names input:last-child:nth-child(3), #bench label input + input { flex: 0 1 30%; } #bench input { font-size: 18px; }
+@media (max-width: 820px) { .making #panel { opacity: 1; } #bench .names { gap: 6px; } #bench .names input { height: 46px; padding: 0 8px; } #bench .names label { gap: 7px; font-size: 15px; } }
+@media print { #bench, #pad { display: none !important; } }
+@media (max-width: 350px) { #bench .tabs button { font-size: 15px; padding: 2px; } #bench .tabs span { margin-right: 3px; font-size: 14px; } .making #what { font-size: 20px; } #bench { top: calc(88svh - 172px); } #bench .tray { height: 122px; padding: 6px; } .making #controls { top: calc(88svh - 226px); } .making #controls button { min-height: 46px; } }
 </style>
 </head>
 <body>
 <canvas id="stage" role="img" aria-label="A flipbook"></canvas>
 <div id="grab" role="slider" tabindex="0" aria-label="Page. Use the arrow keys to turn pages" aria-valuemin="0" aria-valuemax="49" aria-valuenow="0"></div>
-<div id="words"><p id="what">Ask any AI for a tiny flipbook, then print it.</p><h2 id="title"></h2><p id="news"></p></div>
-<div id="controls"><button id="go">Flip it</button><button id="back">Backwards</button><button id="mine">Make your own</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<canvas id="pad" aria-label="Drawing paper" hidden></canvas>
+<div id="words"><p id="what">Draw somebody, and it comes alive.</p><p id="gifted">Someone drew this for you</p><h2 id="title"></h2><p id="news"></p></div>
+<div id="controls"><button id="go">Flip it</button><button id="back">Backwards</button><button id="mine">Draw your own</button><button id="done">Done</button><button id="send" hidden>Send it</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<div id="bench" role="group" aria-label="Draw your own" hidden></div>
 <nav id="shelf" aria-label="Example cartoons"><span>Try one:</span></nav>
 <aside id="panel">
   <header>
     <h1 aria-label="thumbflick">thumb<b>flick</b></h1>
-    <p>Ask any AI for a tiny flipbook. thumbflick draws every page in between. You print it, cut it, clip it, and flip it with your thumb.</p>
+    <p>Draw somebody and it comes alive in a tiny flipbook. Send it to a friend, or print it and flip it with your thumb.</p>
+    <button id="mine2" class="main">Draw your own</button>
   </header>
   <section>
-    <h2><i>1</i>What should happen?</h2>
+    <h2>Flip it for real</h2>
+    <p class="hint">You need thick paper, a paper cutter or scissors, and one big binder clip.</p>
+    <button id="print" class="main">Print it</button>
+    <div class="row"><button id="film">Save a video</button><button id="share">Copy the link</button></div>
+    <p id="facts" class="hint" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2 class="or">Or ask any AI for a cartoon</h2>
+    <h3><i>1</i>Say what happens</h3>
     <div class="switch" role="radiogroup" aria-label="Start new or change this cartoon">
       <label><input type="radio" name="mode" value="new" checked><span>A new cartoon</span></label>
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
@@ -105,7 +136,7 @@ button:hover { background: #fff; }
     <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
   </section>
   <section>
-    <h2><i>2</i>Bring back the answer</h2>
+    <h3><i>2</i>Bring back the answer</h3>
     <button id="paste" data-paste>Paste the answer</button>
     <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden>
@@ -113,13 +144,6 @@ button:hover { background: #fff; }
       <button id="fix">Copy a fix request for my AI</button>
       <ul></ul>
     </div>
-  </section>
-  <section>
-    <h2><i>3</i>Flip it for real</h2>
-    <p class="hint">You need thick paper, a paper cutter or scissors, and one big binder clip.</p>
-    <button id="print" class="main">Print it</button>
-    <div class="row"><button id="film">Save a video</button><button id="share">Copy the link</button></div>
-    <p id="facts" class="hint" aria-live="polite"></p>
     <button id="forget" class="plain" hidden>Forget my cartoons on this device</button>
   </section>
 </aside>
@@ -273,7 +297,7 @@ const HIGH = 50;
 const LENGTHS = [38, 48, 58]; // these fill 4, 5 or 6 sheets, together with the cover and the back
 const STYLES = ["ink", "flat", "pencil", "chalk"];
 const WAYS = ["soft", "steady", "start", "stop", "snap", "spring", "fall", "bounce", "jump", "hop", "walk", "cut"];
-const MOODS = ["calm", "happy", "laugh", "smug", "bored", "sleepy", "asleep", "sad", "angry", "shock", "scared", "strain", "blow", "chew"];
+const MOODS = ["calm", "smile", "happy", "laugh", "smug", "bored", "sleepy", "asleep", "sad", "angry", "shock", "scared", "strain", "blow", "chew"];
 const EFFECTS = ["dust", "stars", "drops", "hearts", "bits", "zzz", "smoke", "lines", "rain", "wind", "fire"];
 const LIMIT = { cast: 12, parts: 24, shapes: 40, all: 420, points: 2200, script: 80, deep: 6, fx: 60 };
 
@@ -443,7 +467,7 @@ function ease(how, u) {
 // What each mood does to the eyes and the mouth.
 const FACE = { lid: 0, tilt: 0, low: 0, big: 1, pupil: 1, curve: 0.3, open: 0, wide: 1, side: 0, teeth: 0 };
 const FACES = {
-  calm: {}, happy: { low: 0.3, curve: 1, open: 0.35, wide: 1.1 }, laugh: { lid: 0.38, low: 0.62, curve: 1, open: 0.95, wide: 1.25 }, smug: { lid: 0.48, low: 0.16, curve: 0.75, wide: 0.9, side: 0.6 },
+  calm: {}, smile: { curve: 1.1, wide: 1.05 }, happy: { low: 0.3, curve: 1, open: 0.35, wide: 1.1 }, laugh: { lid: 0.38, low: 0.62, curve: 1, open: 0.95, wide: 1.25 }, smug: { lid: 0.48, low: 0.16, curve: 0.75, wide: 0.9, side: 0.6 },
   bored: { lid: 0.52, curve: -0.05, wide: 0.9 }, sleepy: { lid: 0.76, curve: 0.05, open: 0.12, wide: 0.5 }, asleep: { lid: 1, curve: 0.3, wide: 0.6 }, sad: { lid: 0.18, tilt: -22, curve: -0.9 }, angry: { lid: 0.32, tilt: 26, curve: -0.8, wide: 1.05 },
   shock: { big: 1.28, pupil: 0.55, curve: 0, open: 1, wide: 0.62 }, scared: { big: 1.18, pupil: 0.45, tilt: -10, curve: -0.7, open: 0.4, wide: 1.15, teeth: 1 }, strain: { lid: 0.34, low: 0.36, tilt: 18, curve: -0.35, open: 0.4, wide: 1.25, teeth: 1 },
   blow: { lid: 0.3, low: 0.1, curve: 0, open: 0.5, wide: 0.32 }, chew: { low: 0.25, curve: 0.15, open: 0.1, wide: 0.7, side: 0.5 },
@@ -954,7 +978,7 @@ function strokes(x, items) {
   for (const i of items) {
     x.globalAlpha = i.a ?? 1; x.beginPath();
     if (i.polys) { for (const l of i.polys) trace(l, true); const edge = () => { x.strokeStyle = i.line; x.lineWidth = i.wide; x.stroke(); }; if (i.line && i.under) edge(); if (i.fill) { x.fillStyle = i.fill; x.fill(); } if (i.line && !i.under) edge(); }
-    else { trace(i.path); x.strokeStyle = i.color; x.lineWidth = i.wide; x.stroke(); }
+    else { trace(i.path); const [a, b] = i.path; if (i.path.length === 2 && a[0] === b[0] && a[1] === b[1]) x.lineTo(a[0] + 0.001, a[1]); /* a canvas leaves out a line without any length, such as the dot of a "!" */ x.strokeStyle = i.color; x.lineWidth = i.wide; x.stroke(); }
   }
   x.globalAlpha = 1;
 }
@@ -1206,8 +1230,173 @@ async function send({ title, url, text, copied, say }) {
 
 return { shelfOf, copyNow, chatTrip, send };
 })();
-// src/web/examples.js
+// src/core/doodle.js
 const m15 = await (async () => {
+// Your own drawing comes alive. A few pen strokes, eyes and a mouth become somebody in a cartoon, and a ready-made story moves them.
+const { parseRecipe, RecipeError, WIDE } = m1;
+const { animate } = m5;
+const { judge } = m6;
+const { unknown } = m3;
+const PAD = [48, 40]; // the drawing paper, in millimetres, with y going up
+const MOST = { marks: 90, points: 640 };
+const COLORS = { black: "#1b1b22", white: "#ffffff", red: "#ff4b3e", orange: "#ff9a2e", yellow: "#ffd83d", green: "#4fbf55", blue: "#3b8cff", purple: "#9a5cf0", pink: "#ff7eb6", brown: "#96592f" };
+const BY_HAND = "Drawn by hand.";
+// Who drew a book, "" when they didn't say, and null when nobody drew it.
+const drawnBy = (line) => { const m = /^Drawn by (.+)\.$/.exec(line ?? ""); return m ? (line === BY_HAND ? "" : m[1]) : null; };
+const G = 7, round = (v) => Math.round(v * 100) / 100;
+
+// Fewer points, the same line: a point stays only when leaving it out would show.
+function thin(points, near = 0.22) {
+  if (points.length < 3) return points; const [ax, ay] = points[0], [bx, by] = points.at(-1), ex = bx - ax, ey = by - ay, l = Math.hypot(ex, ey); let far = 0, at = 0;
+  points.forEach(([x, y], i) => { const d = l ? Math.abs((x - ax) * ey - (y - ay) * ex) / l : Math.hypot(x - ax, y - ay); if (d > far) { far = d; at = i; } });
+  return far > near ? [...thin(points.slice(0, at + 1), near).slice(0, -1), ...thin(points.slice(at), near)] : [points[0], points.at(-1)];
+}
+const most = (points, n) => { let near = 0.22, l = thin(points, near); while (l.length > n) l = thin(points, (near *= 1.35)); return l; };
+// marks: { kind: "shape" | "line", color, points, thick }, { kind: "eye" | "mouth", at, size }. Out come the shapes of a recipe, or null when there is nothing to see.
+function shapesOf(marks) {
+  const out = [];
+  for (const m of marks) {
+    if (m.kind === "eye") out.push({ shape: "eye", size: [m.size, m.size], at: m.at.map(round), edge: true });
+    else if (m.kind === "mouth") out.push({ shape: "mouth", size: [m.size, m.size * 0.55], at: m.at.map(round), color: "#7a1f35" });
+    else if (m.points.length < 2 || Math.max(...[0, 1].map((k) => Math.max(...m.points.map((p) => p[k])) - Math.min(...m.points.map((p) => p[k])))) < 0.5) { const d = Math.max(m.thick ?? 1.4, 1.2); out.push({ shape: "oval", size: [d, d], at: m.points[0].map(round), color: m.color }); }
+    else if (m.kind === "shape") { const l = most([...m.points, m.points[0]], 38).slice(0, -1); if (l.length > 2) out.push({ shape: "blob", points: l.map((p) => p.map(round)), color: m.color, edge: true }); }
+    else out.push({ shape: "line", points: most(m.points, 36).map((p) => p.map(round)), thick: m.thick ?? 1.4, color: m.color });
+  }
+  return out;
+}
+const spots = (s) => (s.points ? s.points.map(([x, y]) => [[x - (s.thick ?? 0) / 2, y - (s.thick ?? 0) / 2], [x + (s.thick ?? 0) / 2, y + (s.thick ?? 0) / 2]]).flat() : [[s.at[0] - s.size[0] / 2, s.at[1] - s.size[1] / 2], [s.at[0] + s.size[0] / 2, s.at[1] + s.size[1] / 2]]);
+// Puts the drawing on its feet, in the middle, at a good size.
+function standing(marks) {
+  const list = shapesOf(marks); if (!list.length) return null; const p = list.flatMap(spots), [x0, x1] = [Math.min(...p.map((q) => q[0])), Math.max(...p.map((q) => q[0]))], [y0, y1] = [Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[1]))], k = Math.min(3, 27 / Math.max(1, y1 - y0), 30 / Math.max(1, x1 - x0)), cx = (x0 + x1) / 2, go = ([x, y]) => [round((x - cx) * k), round((y - y0) * k)];
+  return { wide: (x1 - x0) * k, high: (y1 - y0) * k, shapes: list.map((s) => ({ ...s, ...(s.points ? { points: s.points.map(go) } : { at: go(s.at), size: s.size.map((v) => round(v * k)) }), ...(s.thick && { thick: round(s.thick * k) }) })) };
+}
+const grown = (shapes, k) => shapes.map((s) => ({ ...s, ...(s.points ? { points: s.points.map((p) => p.map((v) => round(v * k))) } : { at: s.at.map((v) => round(v * k)), size: s.size.map((v) => round(v * k)) }), ...(s.thick && { thick: round(s.thick * k) }) }));
+// A part holds forty shapes at most, so a busy drawing gets a few parts on top of each other.
+const one = (name, shapes, soft = 0.55) => ({ name, soft, parts: Array.from({ length: Math.ceil(shapes.length / 40) }, (_, i) => ({ name: i ? `more ${i}` : "body", at: [0, 0], shapes: shapes.slice(i * 40, i * 40 + 40) })) });
+
+const PLACES = {
+  meadow: { name: "Meadow", icon: "🌼", table: "#ff9ec4", cover: "#2f6fde", scene: { color: "#c9f0ff", back: [{ shape: "oval", size: [10, 10], at: [64, 30], color: "#ffd84d" }, { shape: "oval", size: [70, 22], at: [14, 4], color: "#8fd46a" }, { shape: "box", size: [80, 14], at: [36, 2], color: "#6fbf4b" }] } },
+  beach: { name: "Beach", icon: "🏖️", table: "#2bc4c4", cover: "#ff6b4a", scene: { color: "#ffe9b8", back: [{ shape: "oval", size: [13, 13], at: [13, 25], color: "#ff8f4d" }, { shape: "box", size: [80, 14], at: [36, 15], color: "#3fa9e0" }, { shape: "box", size: [80, 14], at: [36, 3], color: "#f3d08a" }] } },
+  space: { name: "Space", icon: "🪐", table: "#ffcf3f", cover: "#6a3fd1", scene: { color: "#2a2d63", back: [{ shape: "oval", size: [12, 12], at: [61, 28], color: "#ff9f6b" }, { shape: "oval", size: [20, 3], at: [61, 28], turn: -14, color: "#ffe0a8" }, ...[[8, 42], [22, 34], [36, 44], [46, 30], [14, 24], [67, 24]].map((at) => ({ shape: "star", size: [2.6, 2.6], at, color: "#fff3b0" })), { shape: "oval", size: [100, 26], at: [36, -3], color: "#b9bdd6" }] } },
+  room: { name: "Home", icon: "🛋️", table: "#8fd46a", cover: "#e0457b", scene: { color: "#ffd9c2", back: [{ shape: "box", size: [16, 14], at: [13, 25], color: "#ffffff" }, { shape: "box", size: [13, 11], at: [13, 25], color: "#8fd3ff" }, { shape: "box", size: [80, 14], at: [36, 2], color: "#b06a43" }, { shape: "oval", size: [46, 5], at: [36, 6], color: "#e8485f" }] } },
+  party: { name: "Party", icon: "🎈", table: "#3b8cff", cover: "#ffb52e", scene: { color: "#ffe45c", back: [{ shape: "line", points: [[-2, 46], [18, 40], [36, 38], [54, 40], [74, 46]], thick: 0.6, color: "#1b1b22" }, ...[[8, 41, "#ff4b3e"], [22, 37, "#3b8cff"], [36, 35.6, "#4fbf55"], [50, 37, "#ff7eb6"], [64, 41, "#9a5cf0"]].map(([x, y, color]) => ({ shape: "triangle", size: [7, 6], at: [x, y], turn: 180, color })), ...[[8, 25, "#ff4b3e"], [64, 27, "#3b8cff"]].flatMap(([x, y, color]) => [{ shape: "line", points: [[x, y], [x + 1, 9]], thick: 0.5, color: "#1b1b22" }, { shape: "oval", size: [9, 11], at: [x, y], color }]), { shape: "box", size: [80, 14], at: [36, 2], color: "#ff8f4d" }] } },
+};
+const mid = WIDE / 2, step = (page, note, d, fx) => ({ page, ...(note && { note }), do: d, ...(fx && { fx }) });
+// Every story gets the drawing "d" with its size, and says who else is there and what happens.
+const STORIES = {
+  hop: { name: "Hops about", icon: "🐸", pages: 38, title: "Off we go", tell: () => ({ script: [
+    step(1, "Hello", { me: { at: [17, G], mood: "happy", eyes: "you" } }), step(5, "Hop, hop, hop", { me: { at: [55, G], mood: "laugh", eyes: "right", how: "hop", hops: 4, arc: 8, for: 13 } }),
+    step(19, "And back", { me: { flip: true, eyes: "left", for: 2 } }), step(21, "", { me: { at: [mid, G], how: "jump", arc: 14, for: 7 } }), step(29, "Ta-da", { me: { flip: false, size: 1.25, mood: "laugh", eyes: "you", how: "spring", for: 5 } }, [{ kind: "stars", at: [mid, 30], for: 7 }])] }) },
+  rocket: { name: "Blasts off", icon: "🚀", pages: 48, title: "To the moon", tell: (d) => ({ script: [
+    step(1, "Ready", { me: { at: [mid, G], mood: "happy", eyes: "up" } }), step(5, "Three, two, one", { me: { mood: "strain", shake: 1, size: [1.15, 0.82], for: 6 } }, [{ kind: "smoke", at: [mid, G], for: 9 }]),
+    step(13, "Up", { me: { at: [mid, 68], shake: 0, size: [0.85, 1.2], how: "start", for: 8 } }, [{ kind: "fire", at: [mid, G + 3], to: [mid, G - 6], for: 6 }, { kind: "smoke", at: [mid, G], for: 10 }]),
+    step(22, "", { me: { at: [mid, 80], turn: 180, mood: "scared", size: 1, eyes: "down", how: "cut" } }), step(23, "Oh no", { me: { at: [mid, G + d.high], how: "start", for: 10 } }), step(33, "Bump", { me: { mood: "shock", shake: 1, for: 1 } }, [{ kind: "dust", at: [mid, G], for: 5 }, { kind: "stars", at: [mid, 34], for: 12 }]), step(36, "Again!", { me: { at: [mid, G], turn: 360, shake: 0, mood: "laugh", eyes: "you", how: "jump", arc: 8, for: 10 } })] }) },
+  love: { name: "Falls in love", icon: "❤️", pages: 48, title: "Love at first page", tell: (d) => ({ cast: [one("heart", [{ shape: "heart", size: [11, 10], at: [0, 5], color: "#ff3d6e", edge: true }], 0.8)], script: [
+    step(1, "All alone", { me: { at: [20, G], mood: "sad", eyes: "down" }, heart: { at: [60, 62], eyes: "you" } }), step(3, "What is that?", { heart: { at: [54, G], how: "bounce", for: 16 }, me: { eyes: "up", mood: "shock", for: 2 } }), step(19, "Oh my", { me: { eyes: "heart", mood: "smug", size: [1.06, 0.94], for: 3 } }),
+    step(22, "Closer", { me: { at: [Math.max(24, 48 - d.wide / 2 - 6), G], mood: "happy", size: 1, how: "hop", hops: 2, arc: 5, for: 7 } }), step(29, "Mine", { heart: { at: [Math.max(24, 48 - d.wide / 2 - 6), G + d.high + 1], how: "soft", arc: 5, for: 11 } }), step(40, "For ever", { me: { mood: "laugh", eyes: "you", size: 1.08, how: "spring", for: 5 } }, [{ kind: "hearts", at: [mid, 26], for: 10 }])] }) },
+  boo: { name: "Gets a fright", icon: "👻", pages: 48, title: "Boo", tell: () => ({ cast: [one("ghost", [{ shape: "blob", points: [[-6, 0], [-7, 8], [-5, 15], [0, 18], [5, 15], [7, 8], [6, 0], [3, 2.4], [0, 0], [-3, 2.4]], color: "#ffffff" }, { shape: "eye", size: [4.4, 5], at: [-2.6, 11] }, { shape: "eye", size: [4.4, 5], at: [2.6, 11] }, { shape: "mouth", size: [5, 3.4], at: [0, 5.6], color: "#7a1f35" }], 0.8)], script: [
+    step(1, "A quiet day", { me: { at: [44, G], mood: "calm", eyes: "right" }, ghost: { at: [-14, G + 3], eyes: "me", mood: "smug" } }), step(5, "Psst", { ghost: { at: [15, G + 3], how: "soft", for: 9 } }), step(15, "", { me: { eyes: "you", mood: "bored", for: 2 }, ghost: { size: [0.85, 1.12], for: 3 } }),
+    step(20, "Boo", { ghost: { size: 1.3, mood: "laugh", how: "snap", for: 4 } }, [{ kind: "lines", at: [15, 22], for: 5 }]), step(23, "Aaah", { me: { at: [48, G], arc: 14, mood: "shock", shake: 1, eyes: "ghost", how: "jump", for: 5 } }), step(29, "Bye", { me: { at: [96, G], shake: 0, mood: "scared", eyes: "right", how: "start", for: 7 } }, [{ kind: "dust", at: [48, G], for: 6 }]), step(38, "Oops", { ghost: { size: 1, mood: "sad", eyes: "you", for: 4 } })] }) },
+  huge: { name: "Grows huge", icon: "🎈", pages: 48, title: "Too much lunch", tell: (d) => { const k = Math.min(1.7, 38 / d.high, 58 / d.wide); return { script: [
+    step(1, "Still small", { me: { at: [mid, G], size: 0.6, mood: "smug", eyes: "you" } }), step(5, "Pff", { me: { size: 0.6 + (k - 0.6) * 0.3, mood: "blow", how: "spring", for: 5 } }), step(12, "Pfff", { me: { size: 0.6 + (k - 0.6) * 0.65, how: "spring", for: 5 } }), step(19, "Pffffff", { me: { size: k, mood: "strain", how: "spring", for: 6 } }), step(26, "Uh-oh", { me: { mood: "scared", shake: 1.4, eyes: "you", for: 2 } }),
+    step(33, "Pop", { me: { size: 0.3, shake: 0, show: false, mood: "sad", how: "cut" } }, [{ kind: "bits", at: [mid, 24], for: 9 }, { kind: "lines", at: [mid, 24], for: 5 }]), step(37, "Never again", { me: { show: true, size: 0.36, how: "spring", for: 5 } })] }; } },
+  babies: { name: "Has babies", icon: "🐣", pages: 48, title: "Follow me", tell: (d) => ({ cast: [one("little one", grown(d.shapes, 0.4), 0.7), one("tiny one", grown(d.shapes, 0.3), 0.8)], script: [
+    step(1, "Ready, everybody?", { me: { at: [22, G], mood: "happy", eyes: "you", layer: -1 }, "little one": { at: [-10, G], mood: "happy", eyes: "right" }, "tiny one": { at: [-10, G], mood: "happy", eyes: "right" } }), step(5, "One", { me: { at: [54, G], eyes: "right", how: "hop", hops: 3, arc: 6, for: 11 } }), step(12, "Two", { "little one": { at: [32, G], how: "hop", hops: 4, arc: 5, for: 12 } }), step(20, "Three", { "tiny one": { at: [17, G], how: "hop", hops: 4, arc: 4, for: 12 } }),
+    step(33, "All here", { me: { mood: "laugh", eyes: "left", for: 2 } }), step(37, "Jump", { me: { at: [54, G], how: "jump", arc: 9, for: 6 }, "little one": { at: [32, G], mood: "laugh", eyes: "you", how: "jump", arc: 12, for: 6 }, "tiny one": { at: [17, G], mood: "laugh", eyes: "you", how: "jump", arc: 15, for: 6 } }, [{ kind: "hearts", at: [30, 24], for: 9 }])] }) },
+};
+const writable = (text) => !unknown(text).length;
+
+// The whole book. words: what stands in the picture at the end.
+function bookOf({ marks, story = "hop", place = "meadow", name = "", words = "", from = "" }) {
+  const d = standing(marks); if (!d) throw new RecipeError(["Draw somebody first."]); const s = STORIES[story], p = PLACES[place], t = s.tell(d), cast = [...(t.cast ?? []), one("me", d.shapes)], script = structuredClone(t.script), say = words.trim().slice(0, 24);
+  // The cover and the first page show the drawing just as it was drawn. After that it gets its feelings.
+  const first = script[0].do.me, { mood, eyes } = first; first.mood = "smile"; first.eyes = "you"; if (script[1].page > 3) script.splice(1, 0, { page: 3, do: { me: { mood, eyes, for: 2 } } });
+  let scene = p.scene;
+  if (say) {
+    // The words get the top of the page for themselves: nobody grows into them, no hearts fly over them, and the flags come down.
+    const late = script.filter((q) => q.page >= s.pages - 20); for (const q of late) { if (q.do.me?.size > 1) q.do.me.size = 1; if (q.fx) q.fx = q.fx.filter((f) => !["hearts", "stars"].includes(f.kind)); }
+    if (place === "party") scene = { ...scene, back: scene.back.slice(6) }; if (story === "love") { late.at(-1).do = { me: { ...late.at(-1).do.me, size: 0.62 }, heart: { at: [Math.max(24, 48 - d.wide / 2 - 6), G + d.high * 0.62], size: 0.8, for: 4 } }; }
+    cast.push(one("words", [{ shape: "box", size: [66, 14], at: [0, 0], color: "#ffffff", edge: true }, { shape: "text", text: say, size: [60, 10.5], at: [0, 0], color: "#1b1b22" }], 0.2)); script[0].do.words = { at: [mid, 42], show: false, layer: 5, eyes: "you" };
+    script.push({ page: s.pages - 11, note: say, do: { words: { show: true, size: 0.2, how: "cut" } } }, { page: s.pages - 10, do: { words: { size: 1, how: "spring", for: 5 } } });
+  }
+  return { name: name.trim().slice(0, 40) || s.title, line: from.trim() ? `Drawn by ${from.trim().slice(0, 20)}.` : BY_HAND, pages: s.pages, style: "ink", ink: "#1b1b22", table: p.table, cover: { color: p.cover, who: "me", page: 1 }, scene, cast, script };
+}
+const check = (recipe) => judge(animate(parseRecipe(recipe)));
+
+return { PAD, MOST, COLORS, BY_HAND, drawnBy, thin, shapesOf, standing, PLACES, STORIES, writable, bookOf, check };
+})();
+// src/web/pad.js
+const m16 = await (async () => {
+// "Draw your own": a sheet of paper for your finger, and then a story, a place and a few words for whoever you drew.
+const { PAD, MOST, COLORS, STORIES, PLACES, shapesOf, standing, bookOf, check, writable } = m15;
+const HINT = { draw: "Draw somebody, add eyes.", story: "What happens to it?", place: "Where is it?", words: "Write something in it." }, TABS = { draw: ["✏️", "Draw"], story: ["🎬", "Story"], place: ["🌼", "Place"], words: ["💬", "Words"] }, TOOLS = { shape: ["⬤", "Body"], line: ["〰", "Line"], eye: ["👀", "Eyes"], mouth: ["👄", "Mouth"] };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, press = (b, label, on) => { b.setAttribute("aria-label", label); b.title = label; b.setAttribute("aria-pressed", String(on)); return b; }, FAT = 1.7;
+
+// Paints marks on a canvas that is turned so that up is up.
+function sketch(x, marks) {
+  x.lineCap = x.lineJoin = "round"; const run = (l, shut) => { x.beginPath(); l.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p))); if (shut) x.closePath(); }, oval = (a, b, c, d, fill) => { x.beginPath(); x.ellipse(a, b, c / 2, d / 2, 0, 0, 7); x.fillStyle = fill; x.fill(); };
+  for (const m of marks) {
+    if (m.kind === "eye") { const [a, b] = m.at, s = m.size; oval(a, b, s + 0.9, s + 0.9, "#1b1b22"); oval(a, b, s, s, "#ffffff"); oval(a, b, s * 0.5, s * 0.5, "#1b1b22"); oval(a + s * 0.09, b + s * 0.1, s * 0.15, s * 0.15, "#ffffff"); }
+    else if (m.kind === "mouth") { const [a, b] = m.at, s = m.size; x.beginPath(); x.moveTo(a - s / 2, b + s * 0.1); x.quadraticCurveTo(a, b - s * 0.36, a + s / 2, b + s * 0.1); x.strokeStyle = "#7a1f35"; x.lineWidth = 0.9; x.stroke(); }
+    else if (m.points.length < 2) oval(...m.points[0], FAT, FAT, m.color);
+    else if (m.kind === "shape") { run(m.points, true); x.fillStyle = m.color; x.strokeStyle = "#1b1b22"; x.lineWidth = 0.9; x.fill(); x.stroke(); }
+    else { run(m.points); x.strokeStyle = m.color; x.lineWidth = m.thick; x.stroke(); }
+  }
+}
+// A tiny picture of a drawing, for its button.
+function tiny(marks, side = 96) {
+  const c = document.createElement("canvas"), x = c.getContext("2d"), p = marks.flatMap((m) => m.points ?? [[m.at[0] - m.size / 2, m.at[1] - m.size / 2], [m.at[0] + m.size / 2, m.at[1] + m.size / 2]]), [x0, x1, y0, y1] = [[0, Math.min], [0, Math.max], [1, Math.min], [1, Math.max]].map(([i, f]) => f(...p.map((q) => q[i]))), k = (side - 14) / Math.max(4, x1 - x0, y1 - y0);
+  c.width = c.height = side; x.setTransform(k, 0, 0, -k, side / 2 - ((x0 + x1) / 2) * k, side / 2 + ((y0 + y1) / 2) * k); sketch(x, marks); return c;
+}
+
+function drawingRoom({ box, pad, show, say, hint }) {
+  const x = pad.getContext("2d"), blank = () => ({ marks: [], story: "hop", place: "meadow", name: "", words: "", from: "" }); let now = blank(), tab = "draw", tool = "shape", color = "green", going = null, open = false, later;
+  // Draws what is on the paper: the same shapes that end up in the book.
+  function paint() {
+    if (!open || pad.hidden) return; const w = pad.clientWidth, h = pad.clientHeight, dots = Math.min(2, devicePixelRatio || 1); if (!w) return; pad.width = Math.round(w * dots); pad.height = Math.round(h * dots); const k = pad.width / PAD[0];
+    x.setTransform(k, 0, 0, -k, 0, pad.height);
+    sketch(x, [...now.marks, ...(going ? [going] : [])]);
+    if (!now.marks.length && !going) { x.setLineDash([1.2, 1.6]); x.strokeStyle = "#9a9aa2"; x.lineWidth = 0.35; x.beginPath(); x.ellipse(24, 19, 10, 11, 0, 0, 7); x.stroke(); x.setLineDash([]); }
+  }
+  const spot = (e) => { const r = pad.getBoundingClientRect(); return [Math.max(0.5, Math.min(PAD[0] - 0.5, ((e.clientX - r.left) / r.width) * PAD[0])), Math.max(0.5, Math.min(PAD[1] - 0.5, (1 - (e.clientY - r.top) / r.height) * PAD[1]))]; };
+  const room = () => now.marks.length < MOST.marks && shapesOf(now.marks).reduce((n, s) => n + (s.points?.length ?? 0), 0) < MOST.points;
+  pad.addEventListener("pointerdown", (e) => {
+    if (going || (e.pointerType === "mouse" && e.button)) return; e.preventDefault(); if (!room()) { say("The paper is full. Undo something first."); return; } const at = spot(e);
+    if (tool === "eye" || tool === "mouth") { now.marks.push({ kind: tool, at, size: tool === "eye" ? 6.4 : 8.5 }); paint(); bar(); return; }
+    pad.setPointerCapture(e.pointerId); going = { kind: tool, color: COLORS[color], thick: FAT, points: [at], id: e.pointerId }; paint();
+  });
+  pad.addEventListener("pointermove", (e) => { if (going?.id !== e.pointerId) return; for (const q of e.getCoalescedEvents?.() ?? [e]) { const p = spot(q), l = going.points.at(-1); if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 0.18) going.points.push(p); } paint(); });
+  const lift = (e) => { if (going?.id !== e.pointerId) return; const { id, ...m } = going; going = null; now.marks.push(m); if (now.marks.length === 1 && m.kind === "shape") tool = "eye"; paint(); draw(); };
+  pad.addEventListener("pointerup", lift); pad.addEventListener("pointercancel", lift); addEventListener("resize", () => paint());
+
+  const undo = () => { now.marks.pop(); if (!now.marks.length) tool = "shape"; paint(); draw(); }, bar = () => { const u = box.querySelector(".undo"); if (u) u.disabled = !now.marks.length; };
+  function play(at) { const r = bookOf(now), j = check(r); if (!j.works) { say("This one moves too fast to follow. Try another story."); return false; } show(r, at); return true; }
+  const pick = (list, key) => el("div", { className: "row pics" }, ...Object.entries(list).map(([k, s]) => { const b = press(el("button", { className: "pick" }, el("span", { textContent: s.icon }), el("small", { textContent: s.name })), s.name, now[key] === k); if (s.scene) b.style.setProperty("--light", s.scene.color); b.onclick = () => { const was = now[key]; now[key] = k; if (!play()) now[key] = was; draw(); }; return b; }));
+  const field = (key, what, most) => { const i = el("input", { type: "text", maxLength: most, value: now[key], placeholder: what, autocomplete: "off", enterKeyHint: "done" }); i.setAttribute("aria-label", what); i.onkeydown = (e) => { if (e.key === "Enter") i.blur(); }; i.oninput = () => { clearTimeout(later); later = setTimeout(() => settle(i, key), 700); }; i.onchange = () => { clearTimeout(later); settle(i, key); }; return i; };
+  function settle(i, key) { const v = i.value.trim(); if (v === now[key]) return; if (key === "words" && !writable(v)) { say("Letters, numbers and simple signs only, no emoji."); return; } now[key] = v; if (open) play(key === "words" ? "end" : "cover"); }
+  const rows = {
+    draw: () => { const tools = el("div", { className: "row tools" }, ...Object.entries(TOOLS).map(([k, [icon, name]]) => { const b = press(el("button", { className: "tool" }, el("span", { textContent: icon }), el("small", { textContent: name })), name, tool === k); if (k === "shape" || k === "line") b.firstChild.style.color = COLORS[color]; b.onclick = () => { tool = k; draw(); }; return b; })), u = el("button", { className: "tool undo", disabled: !now.marks.length, onclick: undo }, el("span", { textContent: "↶" }), el("small", { textContent: "Undo" })); u.setAttribute("aria-label", "Undo"); tools.append(u);
+      return [tools, el("div", { className: "row colors" }, ...Object.entries(COLORS).map(([k, c]) => { const b = press(el("button", { className: "color" }), k, color === k); b.style.background = c; b.onclick = () => { color = k; if (tool !== "shape" && tool !== "line") tool = "line"; draw(); }; return b; }))]; },
+    story: () => [pick(STORIES, "story")], place: () => [pick(PLACES, "place")], words: () => [el("div", { className: "row names" }, el("label", {}, "At the end", field("words", "HAPPY BIRTHDAY", 24)), el("label", {}, "On the cover", field("name", "Its name", 40), "by", field("from", "you", 20)))],
+  };
+  function draw() {
+    hint(HINT[tab]); pad.hidden = tab !== "draw"; document.body.classList.toggle("drawing", tab === "draw"); const keep = box.querySelector(".pics")?.scrollLeft ?? 0, tabs = el("div", { className: "tabs" }); tabs.setAttribute("role", "tablist");
+    for (const [k, [icon, name]] of Object.entries(TABS)) { const b = el("button", {}, el("span", { textContent: icon }), name); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === k)); b.onclick = () => go(k); tabs.append(b); }
+    box.replaceChildren(tabs, el("div", { className: `tray ${tab}` }, ...rows[tab]())); const l = box.querySelector(".pics"); if (l) l.scrollLeft = keep; paint();
+  }
+  function go(k) { const i = box.querySelector("input:focus"); i?.blur(); if (k !== "draw" && !standing(now.marks)) { say("Draw somebody first."); return; } const from = tab; tab = k; draw(); if (k !== "draw" && from === "draw") play(); }
+  return {
+    start(old) { now = old ? structuredClone(old) : blank(); tab = "draw"; tool = now.marks.length ? "line" : "shape"; open = true; box.hidden = false; draw(); },
+    get tab() { return tab; }, next() { go(tab === "draw" ? "story" : tab); }, paint,
+    // Gives the finished book and the drawing behind it, or null when the paper is empty.
+    done() { box.querySelector("input:focus")?.blur(); clearTimeout(later); open = false; box.hidden = pad.hidden = true; document.body.classList.remove("drawing"); going = null; return standing(now.marks) ? { recipe: bookOf(now), drawing: structuredClone(now) } : null; },
+  };
+}
+
+return { tiny, drawingRoom };
+})();
+// src/web/examples.js
+const m17 = await (async () => {
 const EXAMPLES = {"cat": {"name":"Cat pushes cup","line":"The cup has friends.","pages":48,"style":"ink","table":"#c5f04a","cover":{"color":"#ff7a59","who":"cat","page":9},"scene":{"color":"#a5dfe3","back":[{"shape":"box","size":[16,17],"at":[29,41],"color":"#fffbe8","edge":true},{"shape":"box","size":[13.6,14.6],"at":[29,41],"color":"#d9f3ff"},{"shape":"line","points":[[29,33],[29,49]],"thick":1,"color":"#fffbe8"},{"shape":"box","size":[76,4],"at":[36,1],"color":"#7cc3c9"},{"shape":"box","size":[3,16],"at":[20,6],"color":"#8a4b3a","edge":true},{"shape":"box","size":[3,16],"at":[55,6],"color":"#8a4b3a","edge":true},{"shape":"box","size":[45,3.4],"at":[37.5,13.8],"color":"#b8644c","edge":true}]},"cast":[{"name":"cat","soft":0.55,"pivot":[0,9],"parts":[{"name":"tail","on":"body","at":[5,2.4],"loose":0.7,"limb":{"to":[13,9],"thick":2.7,"bend":-3.5,"color":"#f58a3c"}},{"name":"body","at":[0,0],"shapes":[{"shape":"blob","points":[[-6.6,0],[-6.9,5],[-4,13],[0,15],[4,13],[7,5],[6.8,0],[0,-0.3]],"color":"#f58a3c"},{"shape":"oval","size":[7,9],"at":[-1,6.5],"color":"#fff4e2"},{"shape":"line","points":[[6.2,8],[3.8,7.6]],"thick":1,"color":"#d96a22"},{"shape":"line","points":[[6.8,5.4],[4.2,5.1]],"thick":1,"color":"#d96a22"}]},{"name":"foot","at":[3.6,1.3],"shapes":[{"shape":"oval","size":[5.4,2.8],"at":[0,0],"color":"#f58a3c"}]},{"name":"foot2","at":[-3,1.3],"shapes":[{"shape":"oval","size":[5.4,2.8],"at":[0,0],"color":"#f58a3c"}]},{"name":"head","on":"body","at":[0,13],"loose":0.18,"shapes":[{"shape":"triangle","size":[5.6,6.4],"at":[-5.3,10.4],"turn":-20,"color":"#f58a3c"},{"shape":"triangle","size":[5.6,6.4],"at":[5.3,10.4],"turn":20,"color":"#f58a3c"},{"shape":"triangle","size":[2.8,3.6],"at":[-5.1,9.9],"turn":-20,"color":"#ffc1a6"},{"shape":"triangle","size":[2.8,3.6],"at":[5.1,9.9],"turn":20,"color":"#ffc1a6"},{"shape":"oval","size":[18,13.6],"at":[0,4.6],"color":"#f58a3c"},{"shape":"line","points":[[0,11],[0,8.6]],"thick":1.1,"color":"#d96a22"},{"shape":"line","points":[[-2.4,10.6],[-1.9,8.9]],"thick":1.1,"color":"#d96a22"},{"shape":"line","points":[[2.4,10.6],[1.9,8.9]],"thick":1.1,"color":"#d96a22"},{"shape":"oval","size":[8.6,5.2],"at":[0,0.9],"color":"#fff4e2"},{"shape":"eye","size":[5,5.6],"at":[-3.9,5.3],"pupil":0.55},{"shape":"eye","size":[5,5.6],"at":[3.9,5.3],"pupil":0.55},{"shape":"mouth","size":[4.6,3],"at":[0,0.1],"color":"#6b1f2c"},{"shape":"oval","size":[2.2,1.4],"at":[0,2.4],"color":"#e8566d"},{"shape":"line","points":[[-6,1.6],[-11,2.4]],"thick":0.35,"color":"#26222e"},{"shape":"line","points":[[-6,0.6],[-11,0.2]],"thick":0.35,"color":"#26222e"},{"shape":"line","points":[[6,1.6],[11,2.4]],"thick":0.35,"color":"#26222e"},{"shape":"line","points":[[6,0.6],[11,0.2]],"thick":0.35,"color":"#26222e"}]},{"name":"arm","on":"body","at":[-4.4,8.6],"limb":{"to":[-6,1.4],"thick":3.2,"bend":-1,"color":"#f58a3c"},"shapes":[{"shape":"oval","size":[4.4,3.8],"at":[0,0],"color":"#fff4e2"}]}]},{"name":"cup","soft":0.35,"pivot":[0,4],"parts":[{"name":"handle","at":[3.4,4],"shapes":[{"shape":"line","points":[[0,1.7],[2.6,1.5],[2.6,-1.5],[0,-1.9]],"thick":2.3,"color":"#26222e"},{"shape":"line","points":[[0,1.7],[2.6,1.5],[2.6,-1.5],[0,-1.9]],"thick":1.2,"color":"#ee3f4d"}]},{"name":"body","at":[0,0],"shapes":[{"shape":"polygon","points":[[-4,8],[4,8],[3.3,0.6],[2.6,0],[-2.6,0],[-3.3,0.6]],"color":"#ee3f4d"},{"shape":"box","size":[7.1,1],"at":[0,1.44],"color":"#ffffff"}]},{"name":"face","on":"body","at":[0,4.4],"hidden":true,"shapes":[{"shape":"eye","size":[2.7,3],"at":[-1.7,0.7]},{"shape":"eye","size":[2.7,3],"at":[1.7,0.7]},{"shape":"mouth","size":[2.6,1.8],"at":[0,-1.5],"color":"#26222e"}]},{"name":"plaster","on":"body","at":[-1.92,6.88],"hidden":true,"shapes":[{"shape":"box","size":[3.6,1.3],"at":[0,0],"turn":-28,"color":"#ffd9a8","edge":true}]}]},{"name":"red","soft":0.35,"pivot":[0,5],"parts":[{"name":"handle","at":[2.9,5],"shapes":[{"shape":"line","points":[[0,1.7],[2.6,1.5],[2.6,-1.5],[0,-1.9]],"thick":2.3,"color":"#26222e"},{"shape":"line","points":[[0,1.7],[2.6,1.5],[2.6,-1.5],[0,-1.9]],"thick":1.2,"color":"#5b6ee1"}]},{"name":"body","at":[0,0],"shapes":[{"shape":"polygon","points":[[-3.5,10],[3.5,10],[2.8,0.6],[2.1,0],[-2.1,0],[-2.8,0.6]],"color":"#5b6ee1"},{"shape":"box","size":[6.1,1],"at":[0,1.7999999999999998],"color":"#ffffff"}]},{"name":"face","on":"body","at":[0,5.5],"hidden":true,"shapes":[{"shape":"eye","size":[2.7,3],"at":[-1.7,0.7]},{"shape":"eye","size":[2.7,3],"at":[1.7,0.7]},{"shape":"mouth","size":[2.6,1.8],"at":[0,-1.5],"color":"#26222e"}]},{"name":"plaster","on":"body","at":[-1.68,8.6],"hidden":true,"shapes":[{"shape":"box","size":[3.6,1.3],"at":[0,0],"turn":-28,"color":"#ffd9a8","edge":true}]}]},{"name":"big","soft":0.35,"pivot":[0,5.5],"parts":[{"name":"handle","at":[4.9,5.5],"shapes":[{"shape":"line","points":[[0,1.7],[2.6,1.5],[2.6,-1.5],[0,-1.9]],"thick":2.3,"color":"#26222e"},{"shape":"line","points":[[0,1.7],[2.6,1.5],[2.6,-1.5],[0,-1.9]],"thick":1.2,"color":"#ffd23c"}]},{"name":"body","at":[0,0],"shapes":[{"shape":"polygon","points":[[-5.5,11],[5.5,11],[4.8,0.6],[4.1,0],[-4.1,0],[-4.8,0.6]],"color":"#ffd23c"},{"shape":"box","size":[10.1,1],"at":[0,1.98],"color":"#ffffff"}]},{"name":"face","on":"body","at":[0,6.050000000000001],"hidden":true,"shapes":[{"shape":"eye","size":[2.7,3],"at":[-1.7,0.7]},{"shape":"eye","size":[2.7,3],"at":[1.7,0.7]},{"shape":"mouth","size":[2.6,1.8],"at":[0,-1.5],"color":"#26222e"}]},{"name":"plaster","on":"body","at":[-2.6399999999999997,9.459999999999999],"hidden":true,"shapes":[{"shape":"box","size":[3.6,1.3],"at":[0,0],"turn":-28,"color":"#ffd9a8","edge":true}]}]},{"name":"tiny","soft":0.35,"pivot":[0,2.75],"parts":[{"name":"handle","at":[2.4,2.75],"shapes":[{"shape":"line","points":[[0,1.7],[2.6,1.5],[2.6,-1.5],[0,-1.9]],"thick":2.3,"color":"#26222e"},{"shape":"line","points":[[0,1.7],[2.6,1.5],[2.6,-1.5],[0,-1.9]],"thick":1.2,"color":"#ffffff"}]},{"name":"body","at":[0,0],"shapes":[{"shape":"polygon","points":[[-3,5.5],[3,5.5],[2.3,0.6],[1.6,0],[-1.6,0],[-2.3,0.6]],"color":"#ffffff"},{"shape":"box","size":[5.1,1],"at":[0,0.99],"color":"#ffffff"}]},{"name":"face","on":"body","at":[0,3.0250000000000004],"hidden":true,"shapes":[{"shape":"eye","size":[2.7,3],"at":[-1.7,0.7]},{"shape":"eye","size":[2.7,3],"at":[1.7,0.7]},{"shape":"mouth","size":[2.6,1.8],"at":[0,-1.5],"color":"#26222e"}]},{"name":"plaster","on":"body","at":[-1.44,4.7299999999999995],"hidden":true,"shapes":[{"shape":"box","size":[3.6,1.3],"at":[0,0],"turn":-28,"color":"#ffd9a8","edge":true}]}]}],"script":[{"page":1,"note":"A quiet morning","do":{"cat":{"at":[47,15.5],"size":1.12,"mood":"bored","eyes":"you"},"cup":{"at":[32,15.5],"size":1.1}}},{"page":3,"do":{"cat":{"eyes":"cup"}}},{"page":5,"note":"The paw goes out","do":{"cat":{"for":4,"parts":{"arm":{"reach":"cup"},"head":{"turn":-6}}}}},{"page":9,"note":"It pushes, and looks at you","do":{"cat":{"mood":"smug","eyes":"you","for":3},"cup":{"at":[25,15.5],"how":"soft","for":5}}},{"page":14,"do":{"cup":{"at":[17,15.5],"how":"soft","for":4},"cat":{"at":[45,15.5],"turn":-4,"for":4}}},{"page":18,"note":"Over it goes","do":{"cup":{"at":[9,-14],"how":"fall","turn":-150,"for":6},"cat":{"at":[47,15.5],"turn":0,"eyes":"cup","for":5,"parts":{"arm":{"reach":"rest"},"head":{"turn":0}}}}},{"page":23,"note":"Crash","camera":{"shake":1.2,"for":5},"fx":[{"kind":"bits","at":[9,0],"color":"#ee3f4d","size":1.3,"for":8}],"do":{"cat":{"mood":"laugh","eyes":"you","for":3},"cup":{"at":[6,-9.5],"turn":0,"how":"cut","for":0,"parts":{"face":{"show":true},"plaster":{"show":true}}}}},{"page":27,"note":"The cup is back","do":{"cup":{"at":[25,15.5],"how":"jump","arc":6,"for":8,"mood":"angry","eyes":"cat"}}},{"page":28,"do":{"big":{"at":[3,-11.5],"mood":"angry","eyes":"cat","parts":{"face":{"show":true}}},"red":{"at":[6,-10.5],"mood":"angry","eyes":"cat","parts":{"face":{"show":true}}},"tiny":{"at":[6,-7],"mood":"angry","eyes":"cat","parts":{"face":{"show":true}}}}},{"page":29,"do":{"cat":{"mood":"shock","eyes":"cup","for":2}}},{"page":30,"note":"With friends","do":{"red":{"at":[33,15.5],"how":"jump","arc":9,"for":9},"big":{"at":[15.5,15.5],"how":"jump","arc":6,"for":9,"layer":-1},"tiny":{"at":[25,24.3],"how":"jump","arc":6,"for":9}}},{"page":34,"do":{"cat":{"mood":"scared","for":3}}},{"page":39,"note":"They push","do":{"red":{"at":[51,15.5],"how":"snap","for":6},"cup":{"at":[43,15.5],"how":"snap","for":6},"tiny":{"at":[43,24.3],"how":"snap","for":6},"big":{"at":[33.5,15.5],"how":"snap","for":6}}},{"page":41,"do":{"cat":{"at":[76,-14],"how":"jump","arc":5,"turn":110,"for":7,"layer":3}}},{"page":45,"do":{"cup":{"mood":"smug","eyes":"you","for":2},"red":{"mood":"happy","eyes":"you","for":2},"big":{"mood":"happy","eyes":"you","for":2},"tiny":{"mood":"laugh","eyes":"you","for":2}}}]},
 "candle": {"name":"Make a wish","line":"The candle made one too.","pages":48,"style":"flat","ink":"#2b1030","table":"#ff8fc6","cover":{"color":"#6d2ec9","who":"kid","page":26},"scene":{"color":"#ffd3e6","back":[{"shape":"triangle","size":[6,6.4],"at":[4,44],"turn":180,"color":"#6d2ec9"},{"shape":"triangle","size":[6,6.4],"at":[13,41.4],"turn":180,"color":"#ff7a3d"},{"shape":"triangle","size":[6,6.4],"at":[22,39.8],"turn":180,"color":"#17b890"},{"shape":"triangle","size":[6,6.4],"at":[31,39.2],"turn":180,"color":"#ffd23c"},{"shape":"triangle","size":[6,6.4],"at":[41,39.2],"turn":180,"color":"#6d2ec9"},{"shape":"triangle","size":[6,6.4],"at":[50,39.8],"turn":180,"color":"#ff7a3d"},{"shape":"triangle","size":[6,6.4],"at":[59,41.4],"turn":180,"color":"#17b890"},{"shape":"triangle","size":[6,6.4],"at":[68,44],"turn":180,"color":"#ffd23c"},{"shape":"line","points":[[-2,48.6],[18,44],[36,42.8],[54,44],[74,48.6]],"thick":0.7,"color":"#2b1030"},{"shape":"box","size":[90,13],"at":[36,2.5],"color":"#17b890"},{"shape":"box","size":[90,1.6],"at":[36,8.4],"color":"#0e8f70"}]},"cast":[{"name":"kid","soft":0.45,"pivot":[0,0],"parts":[{"name":"hair back","on":"head","at":[-1,6],"loose":0.25,"shapes":[{"shape":"oval","size":[13,13],"at":[-6,3],"color":"#3a1c4d"},{"shape":"oval","size":[14,14],"at":[0,7],"color":"#3a1c4d"},{"shape":"oval","size":[11,11],"at":[6,4],"color":"#3a1c4d"},{"shape":"oval","size":[11,11],"at":[-8,-3],"color":"#3a1c4d"},{"shape":"oval","size":[16,16],"at":[-2,2],"color":"#3a1c4d"}]},{"name":"shirt","at":[0,0],"shapes":[{"shape":"blob","points":[[-8,0],[-7,8],[-3,12],[3,12],[7,8],[8,0]],"color":"#ff7a3d"},{"shape":"star","size":[6,6],"at":[1,5.6],"color":"#ffe9a8"}]},{"name":"head","on":"shirt","at":[0,12],"loose":0.1,"shapes":[{"shape":"box","size":[4.6,4],"at":[0,-0.4],"color":"#a9623d"},{"shape":"oval","size":[17,16],"at":[0,7],"color":"#c98056"},{"shape":"oval","size":[3.4,4],"at":[-8,6.4],"color":"#c98056"},{"shape":"oval","size":[2.6,1.8],"at":[7,6],"color":"#a9623d"},{"shape":"eye","size":[4.6,5.4],"at":[0,9],"pupil":0.6},{"shape":"eye","size":[4.6,5.4],"at":[5.6,9],"pupil":0.6},{"shape":"oval","size":[3.6,2.2],"at":[-2.4,4.6],"color":"#e08a62"}]},{"name":"lips","on":"head","at":[4,3],"shapes":[{"shape":"mouth","size":[6,3.2],"at":[0,0],"color":"#7a1f2e"}]},{"name":"fringe","on":"head","at":[0,13],"loose":0.2,"shapes":[{"shape":"oval","size":[9,6],"at":[-4,0.6],"color":"#3a1c4d"},{"shape":"oval","size":[8,5.4],"at":[2.4,1.4],"color":"#3a1c4d"}]},{"name":"cream","on":"head","at":[0,7],"hidden":true,"loose":0.2,"shapes":[{"shape":"oval","size":[15,6],"at":[-0.6,9.4],"color":"#ffffff"},{"shape":"oval","size":[10,5.4],"at":[-0.4,12.4],"color":"#ffffff"},{"shape":"oval","size":[4,6],"at":[-6.2,7.6],"color":"#ffffff"},{"shape":"oval","size":[3.6,5],"at":[5.4,8],"color":"#ffffff"},{"shape":"oval","size":[3.2,3.2],"at":[0,15.6],"color":"#e8213f"},{"shape":"oval","size":[5,2.6],"at":[1.8,-2],"turn":14,"color":"#ffffff"},{"shape":"oval","size":[5,2.6],"at":[6,-2],"turn":-14,"color":"#ffffff"}]}]},{"name":"cake","soft":0.35,"parts":[{"name":"plate","at":[0,0.8],"shapes":[{"shape":"oval","size":[28,3],"at":[0,0],"color":"#ffffff"}]},{"name":"sponge","on":"plate","at":[0,0.4],"shapes":[{"shape":"box","size":[22,9],"at":[0,4.6],"color":"#8a4a2f"},{"shape":"box","size":[22,1.8],"at":[0,4],"color":"#ffe9c8"},{"shape":"box","size":[23,3.6],"at":[0,9],"color":"#ffffff"},{"shape":"oval","size":[3.4,4.4],"at":[-9,7.4],"color":"#ffffff"},{"shape":"oval","size":[3.4,6],"at":[-5.4,7.4],"color":"#ffffff"},{"shape":"oval","size":[3.4,4.4],"at":[-1.2,7.4],"color":"#ffffff"},{"shape":"oval","size":[3.4,6],"at":[3,7.4],"color":"#ffffff"},{"shape":"oval","size":[3.4,4.4],"at":[7,7.4],"color":"#ffffff"},{"shape":"oval","size":[3.4,6],"at":[10,7.4],"color":"#ffffff"},{"shape":"oval","size":[2.2,2.2],"at":[-8,10.6],"color":"#e8213f"},{"shape":"oval","size":[2.2,2.2],"at":[-3,10.6],"color":"#e8213f"},{"shape":"oval","size":[2.2,2.2],"at":[3.4,10.6],"color":"#e8213f"},{"shape":"oval","size":[2.2,2.2],"at":[8,10.6],"color":"#e8213f"}]},{"name":"candle","on":"sponge","at":[0,10],"shapes":[{"shape":"box","size":[3,8.4],"at":[0,3.8],"color":"#5bc8ff"},{"shape":"line","points":[[-1.2,2],[1.2,3.4]],"thick":0.8,"color":"#ffffff"},{"shape":"line","points":[[-1.2,5],[1.2,6.4]],"thick":0.8,"color":"#ffffff"},{"shape":"line","points":[[0,7.6],[0,9.4]],"thick":0.6,"color":"#2b1030"}]}]},{"name":"flame","soft":0.9,"parts":[{"name":"fire","at":[0,0],"shapes":[{"shape":"drop","size":[7,10],"at":[0,4.6],"color":"#ff7a1f"},{"shape":"drop","size":[4.6,6.4],"at":[0,3.4],"color":"#ffd23c"}]},{"name":"face","on":"fire","at":[0,3.6],"hidden":true,"shapes":[{"shape":"eye","size":[2.4,2.9],"at":[-1.5,0.6]},{"shape":"eye","size":[2.4,2.9],"at":[1.5,0.6]},{"shape":"mouth","size":[2.8,1.7],"at":[-0.2,-1.9],"color":"#8a1f1f"}]}]}],"script":[{"page":1,"note":"A birthday","do":{"kid":{"at":[17,8],"mood":"happy","eyes":"flame"},"cake":{"at":[52,8]},"flame":{"at":[52,28.2]}}},{"page":3,"note":"Deep breath","do":{"kid":{"size":[1.12,1.06],"turn":-8,"mood":"shock","for":5}}},{"page":9,"note":"Blow","do":{"kid":{"size":1,"turn":8,"at":[20,8],"mood":"blow","how":"snap","for":4},"flame":{"turn":62,"size":[0.8,1.15],"for":4}},"fx":[{"kind":"wind","at":[33,23],"to":[49,32],"for":6}]},{"page":13,"do":{"flame":{"size":0.12,"for":3}}},{"page":16,"note":"Out","do":{"flame":{"show":false,"turn":0,"for":0},"kid":{"at":[17,8],"turn":0,"mood":"laugh","eyes":"you","for":3}},"fx":[{"kind":"smoke","at":[52,29],"color":"#ffffff","size":0.8,"for":9}]},{"page":22,"note":"Or not","do":{"flame":{"show":true,"size":1.35,"how":"spring","for":7,"mood":"angry","eyes":"kid","parts":{"face":{"show":true}}}},"fx":[{"kind":"lines","at":[52,33],"for":5}]},{"page":24,"do":{"kid":{"mood":"shock","eyes":"flame","for":2}}},{"page":27,"note":"The flame breathes in","do":{"flame":{"size":[2,1.9],"turn":10,"for":5,"mood":"shock"},"kid":{"mood":"scared","at":[15,8],"for":4}}},{"page":33,"note":"And blows","do":{"flame":{"size":[1.5,1.2],"turn":-24,"how":"snap","for":4,"mood":"blow"},"kid":{"turn":-13,"how":"stop","for":3}},"fx":[{"kind":"wind","at":[46,33],"to":[20,31],"size":1.3,"for":7},{"kind":"fire","at":[44,20],"to":[18,32],"size":1.1,"color":"#ffffff","for":7}]},{"page":37,"do":{"kid":{"mood":"shock","eyes":"you","parts":{"cream":{"show":true}}}}},{"page":38,"note":"The candle wins","do":{"kid":{"turn":0,"mood":"bored","how":"spring","for":7},"flame":{"turn":0,"size":1.2,"mood":"smug","eyes":"you","for":4}}},{"page":44,"do":{"flame":{"mood":"laugh","for":2}}}]},
 "sheep": {"name":"Sheep number three","line":"Counting them was never this hard.","pages":48,"style":"flat","table":"#8f8bff","cover":{"color":"#2c2f7c","who":"three","page":33},"scene":{"color":"#23286b","back":[{"shape":"oval","size":[13,13],"at":[11,40],"color":"#fff0b8"},{"shape":"oval","size":[11,11],"at":[7.8,41.6],"color":"#23286b"},{"shape":"star","size":[2.0999999999999996,2.0999999999999996],"at":[70,46],"color":"#ffe68a"},{"shape":"star","size":[1.6500000000000001,1.6500000000000001],"at":[22,45],"color":"#ffe68a"},{"shape":"star","size":[2.0999999999999996,2.0999999999999996],"at":[31,46],"color":"#ffe68a"},{"shape":"star","size":[1.6500000000000001,1.6500000000000001],"at":[44,41],"color":"#ffe68a"},{"shape":"star","size":[1.5,1.5],"at":[20,31],"color":"#ffe68a"},{"shape":"star","size":[1.7999999999999998,1.7999999999999998],"at":[66,29],"color":"#ffe68a"},{"shape":"star","size":[1.5,1.5],"at":[49,47],"color":"#ffe68a"},{"shape":"oval","size":[70,30],"at":[12,4],"color":"#2f3f8f"},{"shape":"oval","size":[80,26],"at":[64,3],"color":"#35499c"},{"shape":"box","size":[80,12],"at":[36,3],"color":"#4bb07a"}],"front":[{"shape":"polygon","points":[[2,-1],[2.6,3.4],[3.5,1.4],[4.2,4.6],[5,1.4],[6,3],[6.2,-1]],"color":"#66c98f"},{"shape":"polygon","points":[[15,-1],[15.6,3.4],[16.5,1.4],[17.2,4.6],[18,1.4],[19,3],[19.2,-1]],"color":"#3a9a69"},{"shape":"polygon","points":[[28,-1],[28.6,3.4],[29.5,1.4],[30.2,4.6],[31,1.4],[32,3],[32.2,-1]],"color":"#66c98f"},{"shape":"polygon","points":[[45,-1],[45.6,3.4],[46.5,1.4],[47.2,4.6],[48,1.4],[49,3],[49.2,-1]],"color":"#3a9a69"},{"shape":"polygon","points":[[56,-1],[56.6,3.4],[57.5,1.4],[58.2,4.6],[59,1.4],[60,3],[60.2,-1]],"color":"#66c98f"},{"shape":"polygon","points":[[67,-1],[67.6,3.4],[68.5,1.4],[69.2,4.6],[70,1.4],[71,3],[71.2,-1]],"color":"#3a9a69"}]},"cast":[{"name":"text 1","soft":0.3,"parts":[{"name":"n","at":[0,0],"shapes":[{"shape":"text","text":"1","size":[9,11],"at":[0,0],"color":"#ffe68a"}]}]},{"name":"text 2","soft":0.3,"parts":[{"name":"n","at":[0,0],"shapes":[{"shape":"text","text":"2","size":[9,11],"at":[0,0],"color":"#ffe68a"}]}]},{"name":"text 3","soft":0.3,"parts":[{"name":"n","at":[0,0],"shapes":[{"shape":"text","text":"3","size":[9,11],"at":[0,0],"color":"#ff8fb0"}]}]},{"name":"fence","soft":0.45,"pivot":[0,6],"parts":[{"name":"leg 1","on":"wood","at":[-4,-6],"hidden":true,"limb":{"to":[-4,-3.6],"thick":1.4,"color":"#ffcf8a","leg":true},"shapes":[{"shape":"oval","size":[3.6,1.8],"at":[-0.6,0],"color":"#ff6a5a"}]},{"name":"leg 2","on":"wood","at":[4,-6],"hidden":true,"limb":{"to":[4,-3.6],"thick":1.4,"color":"#ffcf8a","leg":true},"shapes":[{"shape":"oval","size":[3.6,1.8],"at":[-0.6,0],"color":"#ff6a5a"}]},{"name":"wood","at":[0,6],"shapes":[{"shape":"box","size":[2.8,13.4],"at":[-4.4,0.5],"color":"#d98d4b"},{"shape":"box","size":[2.8,13.4],"at":[4.4,0.5],"color":"#d98d4b"},{"shape":"box","size":[14.5,2.8],"at":[0,3],"color":"#f0a75f"},{"shape":"box","size":[14.5,2.8],"at":[0,-2.4],"color":"#f0a75f"}]},{"name":"face","on":"wood","at":[0,3.4],"hidden":true,"shapes":[{"shape":"eye","size":[3.8,4.4],"at":[-2.2,1]},{"shape":"eye","size":[3.8,4.4],"at":[2.2,1]},{"shape":"mouth","size":[4,2.4],"at":[0,-5.6],"color":"#5a2a1a"}]}]},{"name":"one","soft":0.6,"pivot":[0,9],"parts":[{"name":"back leg 1","on":"body","at":[-5,-3],"limb":{"to":[-4.800000000000001,0.8],"thick":2,"color":"#0f1230","leg":true}},{"name":"back leg 2","on":"body","at":[6.6,-3],"limb":{"to":[6.800000000000001,0.8],"thick":2,"color":"#0f1230","leg":true}},{"name":"tail","on":"body","at":[-9.4,1.6],"loose":0.8,"shapes":[{"shape":"oval","size":[4.6,4],"at":[-1,0],"color":"#ffffff"}]},{"name":"leg 1","on":"body","at":[-6.2,-3],"limb":{"to":[-6.4,0.8],"thick":2.2,"color":"#5a4a78","leg":true}},{"name":"leg 2","on":"body","at":[5.2,-3],"limb":{"to":[5.2,0.8],"thick":2.2,"color":"#5a4a78","leg":true}},{"name":"body","at":[0,10],"shapes":[{"shape":"oval","size":[9,8.549999999999999],"at":[-6,1],"color":"#ffffff"},{"shape":"oval","size":[9.5,9.025],"at":[-2.5,4],"color":"#ffffff"},{"shape":"oval","size":[9.5,9.025],"at":[3,4],"color":"#ffffff"},{"shape":"oval","size":[9,8.549999999999999],"at":[6.6,1],"color":"#ffffff"},{"shape":"oval","size":[8.6,8.17],"at":[3.4,-2.4],"color":"#ffffff"},{"shape":"oval","size":[9,8.549999999999999],"at":[-3,-2.4],"color":"#ffffff"},{"shape":"oval","size":[12,11.399999999999999],"at":[0,0],"color":"#ffffff"}]},{"name":"head","on":"body","at":[8.4,3.4],"loose":0.25,"shapes":[{"shape":"oval","size":[4.6,2.2],"at":[-4,2.6],"turn":-16,"color":"#5a4a78"},{"shape":"blob","points":[[-3,4],[1,5],[4.4,2.6],[6.2,-1.6],[4,-4.4],[0,-3.6],[-3,-0.4]],"color":"#5a4a78"},{"shape":"oval","size":[6,4],"at":[-0.6,4.8],"color":"#ffffff"},{"shape":"oval","size":[4,3.4],"at":[-2.6,3.8],"color":"#ffffff"},{"shape":"eye","size":[3.2,3.6],"at":[0.6,1.6],"pupil":0.55},{"shape":"eye","size":[3.2,3.6],"at":[3.8,1.3],"pupil":0.55},{"shape":"mouth","size":[3,1.7],"at":[3.4,-2.2],"color":"#ffb9c4"}]}]},{"name":"two","soft":0.6,"pivot":[0,9],"parts":[{"name":"back leg 1","on":"body","at":[-5,-3],"limb":{"to":[-4.800000000000001,0.8],"thick":2,"color":"#0f1230","leg":true}},{"name":"back leg 2","on":"body","at":[6.6,-3],"limb":{"to":[6.800000000000001,0.8],"thick":2,"color":"#0f1230","leg":true}},{"name":"tail","on":"body","at":[-9.4,1.6],"loose":0.8,"shapes":[{"shape":"oval","size":[4.6,4],"at":[-1,0],"color":"#ffd9e6"}]},{"name":"leg 1","on":"body","at":[-6.2,-3],"limb":{"to":[-6.4,0.8],"thick":2.2,"color":"#5a4a78","leg":true}},{"name":"leg 2","on":"body","at":[5.2,-3],"limb":{"to":[5.2,0.8],"thick":2.2,"color":"#5a4a78","leg":true}},{"name":"body","at":[0,10],"shapes":[{"shape":"oval","size":[9,8.549999999999999],"at":[-6,1],"color":"#ffd9e6"},{"shape":"oval","size":[9.5,9.025],"at":[-2.5,4],"color":"#ffd9e6"},{"shape":"oval","size":[9.5,9.025],"at":[3,4],"color":"#ffd9e6"},{"shape":"oval","size":[9,8.549999999999999],"at":[6.6,1],"color":"#ffd9e6"},{"shape":"oval","size":[8.6,8.17],"at":[3.4,-2.4],"color":"#ffd9e6"},{"shape":"oval","size":[9,8.549999999999999],"at":[-3,-2.4],"color":"#ffd9e6"},{"shape":"oval","size":[12,11.399999999999999],"at":[0,0],"color":"#ffd9e6"}]},{"name":"head","on":"body","at":[8.4,3.4],"loose":0.25,"shapes":[{"shape":"oval","size":[4.6,2.2],"at":[-4,2.6],"turn":-16,"color":"#5a4a78"},{"shape":"blob","points":[[-3,4],[1,5],[4.4,2.6],[6.2,-1.6],[4,-4.4],[0,-3.6],[-3,-0.4]],"color":"#5a4a78"},{"shape":"oval","size":[6,4],"at":[-0.6,4.8],"color":"#ffd9e6"},{"shape":"oval","size":[4,3.4],"at":[-2.6,3.8],"color":"#ffd9e6"},{"shape":"eye","size":[3.2,3.6],"at":[0.6,1.6],"pupil":0.55},{"shape":"eye","size":[3.2,3.6],"at":[3.8,1.3],"pupil":0.55},{"shape":"mouth","size":[3,1.7],"at":[3.4,-2.2],"color":"#ffb9c4"}]}]},{"name":"three","soft":0.6,"pivot":[0,9],"parts":[{"name":"back leg 1","on":"body","at":[-5,-3],"limb":{"to":[-4.800000000000001,0.8],"thick":2,"color":"#0f1230","leg":true}},{"name":"back leg 2","on":"body","at":[6.6,-3],"limb":{"to":[6.800000000000001,0.8],"thick":2,"color":"#0f1230","leg":true}},{"name":"tail","on":"body","at":[-9.4,1.6],"loose":0.8,"shapes":[{"shape":"oval","size":[4.6,4],"at":[-1,0],"color":"#fff3cf"}]},{"name":"leg 1","on":"body","at":[-6.2,-3],"limb":{"to":[-6.4,0.8],"thick":2.2,"color":"#46355f","leg":true}},{"name":"leg 2","on":"body","at":[5.2,-3],"limb":{"to":[5.2,0.8],"thick":2.2,"color":"#46355f","leg":true}},{"name":"body","at":[0,10],"shapes":[{"shape":"oval","size":[9,8.549999999999999],"at":[-6,1],"color":"#fff3cf"},{"shape":"oval","size":[9.5,9.025],"at":[-2.5,4],"color":"#fff3cf"},{"shape":"oval","size":[9.5,9.025],"at":[3,4],"color":"#fff3cf"},{"shape":"oval","size":[9,8.549999999999999],"at":[6.6,1],"color":"#fff3cf"},{"shape":"oval","size":[8.6,8.17],"at":[3.4,-2.4],"color":"#fff3cf"},{"shape":"oval","size":[9,8.549999999999999],"at":[-3,-2.4],"color":"#fff3cf"},{"shape":"oval","size":[12,11.399999999999999],"at":[0,0],"color":"#fff3cf"}]},{"name":"head","on":"body","at":[8.4,3.4],"loose":0.25,"shapes":[{"shape":"oval","size":[4.6,2.2],"at":[-4,2.6],"turn":-16,"color":"#46355f"},{"shape":"blob","points":[[-3,4],[1,5],[4.4,2.6],[6.2,-1.6],[4,-4.4],[0,-3.6],[-3,-0.4]],"color":"#46355f"},{"shape":"oval","size":[6,4],"at":[-0.6,4.8],"color":"#fff3cf"},{"shape":"oval","size":[4,3.4],"at":[-2.6,3.8],"color":"#fff3cf"},{"shape":"eye","size":[3.2,3.6],"at":[0.6,1.6],"pupil":0.55},{"shape":"eye","size":[3.2,3.6],"at":[3.8,1.3],"pupil":0.55},{"shape":"mouth","size":[3,1.7],"at":[3.4,-2.2],"color":"#ffb9c4"}]}]}],"script":[{"page":1,"note":"The first sheep jumps","do":{"fence":{"at":[47,9]},"one":{"at":[25,9],"eyes":"fence","mood":"happy"}}},{"page":2,"do":{"one":{"at":[70,9],"how":"jump","arc":12,"for":9}}},{"page":5,"do":{"text 1":{"at":[62,41],"size":0.2,"for":0},"one":{"eyes":"you"}}},{"page":5,"do":{"text 1":{"size":1,"how":"spring","for":7}}},{"page":7,"do":{"two":{"at":[-10,9],"mood":"happy","eyes":"fence"}}},{"page":7,"do":{"two":{"at":[25,9],"how":"walk","for":8}}},{"page":11,"do":{"one":{"at":[92,9],"how":"walk","for":6}}},{"page":12,"do":{"text 1":{"size":0.05,"for":3}}},{"page":15,"do":{"text 1":{"show":false}}},{"page":15,"note":"The second one too","do":{"two":{"at":[70,9],"how":"jump","arc":12,"for":9}}},{"page":18,"do":{"text 2":{"at":[62,41],"size":0.2,"for":0},"two":{"eyes":"you"}}},{"page":18,"do":{"text 2":{"size":1,"how":"spring","for":7}}},{"page":17,"do":{"three":{"at":[-14,9],"size":1.08,"mood":"sleepy","eyes":"right"}}},{"page":17,"note":"Number three has had a long day","do":{"three":{"at":[26,9],"how":"walk","for":11}}},{"page":24,"do":{"two":{"at":[92,9],"how":"walk","for":6}}},{"page":26,"do":{"text 2":{"size":0.05,"for":3}}},{"page":29,"do":{"text 2":{"show":false}}},{"page":28,"do":{"three":{"mood":"bored","eyes":"fence","for":2}}},{"page":30,"note":"It looks at you","do":{"three":{"eyes":"you","for":2,"parts":{"head":{"turn":-8,"for":3}}}}},{"page":31,"note":"The fence sighs","do":{"fence":{"mood":"bored","eyes":"three","parts":{"face":{"show":true}}}}},{"page":33,"do":{"fence":{"at":[47,13.6],"how":"stop","for":3,"mood":"strain"}}},{"page":34,"do":{"fence":{"parts":{"leg 1":{"show":true},"leg 2":{"show":true}}}}},{"page":35,"note":"And jumps over the sheep","do":{"fence":{"at":[8,13.6],"how":"jump","arc":19,"for":9,"turn":-10}}},{"page":37,"do":{"three":{"eyes":"fence","mood":"shock","for":2,"parts":{"head":{"turn":-14,"for":4}}}}},{"page":39,"do":{"text 3":{"at":[62,41],"size":0.2,"for":0}}},{"page":39,"do":{"text 3":{"size":1.2,"how":"spring","for":6}}},{"page":44,"do":{"fence":{"mood":"smug","eyes":"you","turn":0,"for":2},"three":{"mood":"bored","eyes":"you","for":2,"parts":{"head":{"turn":0,"for":3}}}}}]},
@@ -1226,11 +1415,13 @@ const { chatPrompt, changePrompt, fixPrompt } = m10;
 const { Scene } = m11;
 const { wake, mute, isMuted, tape, flick, slap, ting, tune } = m13;
 const { copyNow, send, shelfOf, chatTrip } = m14;
-const { EXAMPLES } = m15;
+const { drawnBy } = m15;
+const { drawingRoom, tiny } = m16;
+const { EXAMPLES } = m17;
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, RATE = 12;
 let current = null, movie = null, scene = null, problems = [], failed = null, link = "", film = null;
-let pos = 0, goal = 0, run = null, held = null, rush = 0, clock = 0, wait = 0, shown = "", thumb = 1;
+let pos = 0, goal = 0, run = null, held = null, rush = 0, clock = 0, wait = 0, shown = "", thumb = 1, making = false, gift = false, guest = false, tip = "", was = null;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("thumbflick");
@@ -1245,16 +1436,16 @@ const OPEN = 0.45, LOOK = 0.8, SPEED_UP = 0.4;
 const riffle = (t, last, rate = RATE) => { if (t < OPEN) return 1 - (1 - t / OPEN) ** 2; if (t < LOOK) return 1; const u = t - LOOK; return Math.min(last, 1 + (u < SPEED_UP ? (rate * u * u) / 2 / SPEED_UP : rate * (u - SPEED_UP / 2))); };
 const last = () => movie.book.pages, end = () => movie.book.pages + 1;
 function flip(way = 1) {
-  if (film || !movie) return; wake(); held = null;
+  if (film || !movie) return; wake(); held = null; if (gift) { gift = false; document.body.classList.remove("gift"); } if (making) { maker.next(); }
   if (way > 0) run = pos > 0.5 ? { back: true, speed: 75, to: 0, then: true } : { t: 0 }; else run = { back: true, speed: RATE, to: pos < 1.5 ? 0 : 1, first: pos < 1.5 ? last() : null };
   if (run.first) { pos = goal = run.first; scene?.settle(pos); run.to = 1; }
   news();
 }
 const note = (n) => movie.book.script.filter((b) => b.note && b.page <= n).at(-1)?.note ?? "";
 function news() {
-  const n = Math.round(pos), text = n < 1 ? (movie.book.line || "Drag to flip it slowly") : n > last() ? "Drag back to see it again" : `${n} of ${last()}${note(n) ? `: ${note(n)}` : ""}`;
+  document.body.classList.toggle("flipping", !!run && !run.back); const n = Math.round(pos), text = making && maker.tab === "draw" ? "" : n < 1 ? (movie.book.line || "Drag to flip it slowly") : n > last() ? "Drag back to see it again" : `${n} of ${last()}${note(n) ? `: ${note(n)}` : ""}`;
   if (text !== shown) { shown = text; $("news").textContent = text; $("grab").setAttribute("aria-valuenow", String(n)); $("grab").setAttribute("aria-valuetext", text); }
-  const word = run && !run.back ? "Flipping" : n >= last() ? (innerWidth > 820 ? "Flip it again" : "Again") : "Flip it"; if ($("go").textContent !== word) $("go").textContent = word;
+  const word = gift ? "Open it" : run && !run.back ? "Again" : n >= last() ? (innerWidth > 820 ? "Flip it again" : "Again") : "Flip it"; if ($("go").textContent !== word) $("go").textContent = word;
 }
 $("go").onclick = () => flip(1); $("back").onclick = () => flip(-1);
 
@@ -1267,7 +1458,7 @@ grab.addEventListener("keydown", (e) => { if (film || !movie) return; const by =
 
 // Plays the sound for every page that has just turned.
 let spoke = 0; function rustle(was, now, quick, all) { if (Math.floor(was + 0.35) !== Math.floor(now + 0.35) && clock - spoke > 0.022) { spoke = clock; flick(quick, now / all); } }
-function area() { const w = canvas.clientWidth, h = canvas.clientHeight, side = innerWidth > 820; return side ? [392 + 24, Math.max(130, $("news").getBoundingClientRect().bottom + 6), w - 24, h - 172] : [6, $("news").offsetTop + $("news").offsetHeight + $("words").offsetTop + 8, w - 6, h - 156]; }
+function area() { const w = canvas.clientWidth, h = canvas.clientHeight, side = innerWidth > 820, low = making ? $("controls").offsetTop - 8 : side ? h - 172 : h - 156; return side ? [(guest ? 0 : 392) + 24, Math.max(making ? 90 : 130, $("news").getBoundingClientRect().bottom + 6), w - 24, low] : [6, $("news").offsetTop + $("news").offsetHeight + $("words").offsetTop + 8, w - 6, low]; }
 let before = 0;
 function tick(now) {
   const dt = Math.min(0.05, (now - before) / 1000 || 0); before = now; clock += dt;
@@ -1280,13 +1471,13 @@ function tick(now) {
     else { const d = goal - pos, most = (held ? 60 : Math.max(5, Math.abs(d) * 8)) * dt; pos += Math.max(-most, Math.min(most, d)); }
     rustle(was, pos, !!run, end()); rush += (Math.min(1, Math.abs(pos - was) / Math.max(dt, 0.001) / 14) - rush) * Math.min(1, dt * 9); scene.move(pos, dt); if (pos !== was || !shown) news(); else if (!run) news();
     const dots = Math.min(2, devicePixelRatio || 1), w = Math.round(canvas.clientWidth * dots), h = Math.round(canvas.clientHeight * dots); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const a = area(), g = grab.style; thumb += ((pos > last() + 0.5 ? 0 : 1) - thumb) * Math.min(1, dt * 6); scene.draw(pos, { area: a, dots, table: current.table, rush, thumb, time: clock }); g.left = `${a[0]}px`; g.top = `${a[1]}px`; g.width = `${a[2] - a[0]}px`; g.height = `${Math.max(40, a[3] - a[1])}px`;
+    const a = area(), g = grab.style; if (!$("pad").hidden) { const z = Math.min(a[2] - a[0] - 12, ((a[3] - a[1] - 6) * 48) / 40), q = $("pad").style, l = `${(a[0] + a[2] - z) / 2}px`; if (q.width !== `${z}px` || q.left !== l || q.top !== `${a[1]}px`) { q.left = l; q.top = `${a[1]}px`; q.width = `${z}px`; q.height = `${(z * 40) / 48}px`; maker.paint(); } } thumb += ((pos > last() + 0.5 ? 0 : 1) - thumb) * Math.min(1, dt * 6); scene.draw(pos, { area: a, dots, table: current.table, rush, thumb, time: clock }); g.left = `${a[0]}px`; g.top = `${a[1]}px`; g.width = `${a[2] - a[0]}px`; g.height = `${Math.max(40, a[3] - a[1])}px`;
   }
   requestAnimationFrame(tick);
 }
 const pale = (c) => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 3 + ((n >> 8) & 255) * 6 + (n & 255)) / 2550 > 0.45; };
 
-function open(input, { key = null, shared = false } = {}) {
+function open(input, { key = null, shared = false, own: agent = false } = {}) {
   let book, next, report;
   try { book = parseRecipe(input); next = animate(book); report = judge(next); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
@@ -1296,7 +1487,7 @@ function open(input, { key = null, shared = false } = {}) {
   for (const b of $("shelf").querySelectorAll("button")) b.setAttribute("aria-current", String(b.dataset.key === key)); document.documentElement.style.setProperty("--on", pale(current.table) ? "#1b1b22" : "#ffffff"); document.documentElement.style.setProperty("--table", current.table);
   $("title").textContent = current.name; document.title = `${current.name}, a thumbflick cartoon`; canvas.setAttribute("aria-label", `A flipbook: ${current.name}. ${current.line} ${book.script.map((b) => b.note).filter(Boolean).join(". ")}`); grab.setAttribute("aria-valuemax", String(end()));
   $("facts").textContent = `${current.pages} pages, a cover and a back on ${sheetCount(movie)} sheets, for A4 or Letter. The first page shows how.`;
-  pos = goal = 0; run = null; rush = 0; wait = calm ? 0 : 0.5; news(); makeLink(); return true;
+  pos = goal = 0; run = null; rush = 0; gift = shared && report.works && !agent; visit(gift); document.body.classList.toggle("gift", gift); { const by = drawnBy(current.line); $("gifted").textContent = by ? `${by} drew this for you` : by === "" ? "Someone drew this for you" : "Someone sent you a flipbook"; } $("send").hidden = true; wait = calm || gift ? 0 : 0.5; news(); makeLink(); return true;
 }
 
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "My dog Biscuit chases his tail and catches it. It is not his tail.", change: "Make the cat a penguin, and let the cup win" };
@@ -1349,8 +1540,8 @@ $("film").onclick = async () => {
       fast += (Math.min(1, Math.abs(at - was) / Math.max(dt, 0.001) / 14) - fast) * Math.min(1, dt * 9); set.move(at, dt);
       const late = t > AGAIN; set.draw(at, { area: [20, late ? 190 : 210, 1060, late ? 925 : 1010], table: recipe.table, rush: fast, time: t, close: true, sway: Math.sin(t * 0.5) * 0.05 }); x.drawImage(g, 0, 0);
       if (t > SHEETS && t < AGAIN) { const k = Math.min(1, (t - SHEETS) * 5, (AGAIN - t) * 5); x.globalAlpha = k; x.fillStyle = recipe.table; x.fillRect(0, 0, 1080, 1080); prints.forEach((p, i) => { x.save(); x.translate(540 + (i - (prints.length - 1) / 2) * 250, 620 + (1 - k) * 60); x.rotate((i - 1) * 0.07); const h = 720, w = (h * 190) / 262; x.fillStyle = "#1b1b22"; x.fillRect(-w / 2 - 12, -h / 2 - 12, w + 24, h + 24); x.fillStyle = "#fff"; x.fillRect(-w / 2 - 9, -h / 2 - 9, w + 18, h + 18); x.drawImage(p, -w / 2, -h / 2, w, h); x.restore(); }); x.globalAlpha = 1; }
-      if (t < BACK) caption(x, "An AI wrote this flipbook", 130, 88, ink); else if (t < SHEETS) caption(x, `It prints as ${N + 2} little pages`, 130, 88, ink); else if (t < AGAIN) caption(x, "Print it. Cut it. Clip it.", 130, 88, ink); else caption(x, recipe.name, 130, 100, ink);
-      if (t > AGAIN) { x.fillStyle = "#1b1b22"; x.fillRect(0, 944, 1080, 136); caption(x, "Ask any AI for yours, then print it: thumbflick", 1030, 54, "#c5f04a"); }
+      if (t < BACK) caption(x, drawnBy(recipe.line) !== null ? "I drew this, and it came alive" : "An AI wrote this flipbook", 130, 88, ink); else if (t < SHEETS) caption(x, `It prints as ${N + 2} little pages`, 130, 88, ink); else if (t < AGAIN) caption(x, "Print it. Cut it. Clip it.", 130, 88, ink); else caption(x, recipe.name, 130, 100, ink);
+      if (t > AGAIN) { x.fillStyle = "#1b1b22"; x.fillRect(0, 944, 1080, 136); caption(x, drawnBy(recipe.line) !== null ? "Draw yours, then print it: thumbflick" : "Ask any AI for yours, then print it: thumbflick", 1030, 54, "#c5f04a"); }
       reel.getContext("2d").drawImage(c, 0, 0, 540, 540); const side = innerWidth > 820 ? 392 : 0, z = Math.min(innerWidth - side, canvas.clientHeight) * 0.86; Object.assign(reel.style, { width: `${z}px`, height: `${z}px`, left: `${side + (innerWidth - side - z) / 2}px`, top: `${(canvas.clientHeight - z) / 2}px` });
       $("film").textContent = `Stop filming (${Math.ceil(Math.max(0, END - t))} s)`; if (t > END && rec.state === "recording") rec.stop();
     },
@@ -1383,23 +1574,38 @@ function showMine(now = "") {
   $("shelf").querySelectorAll("[data-mine]").forEach((b) => b.remove()); $("forget").hidden = !kept.list().length && !kept.wish;
   const at = $("shelf").querySelector("button:not(#begin)"); if (now) for (const b of $("shelf").querySelectorAll("button")) b.setAttribute("aria-current", "false");
   kept.list().filter((o) => typeof o.text === "string" && typeof o.name === "string").forEach((o, i) => {
-    const b = document.createElement("button"); b.dataset.key = b.dataset.mine = `mine${i}`; b.title = o.name; b.setAttribute("aria-label", o.name); b.append(Object.assign(document.createElement("span"), { textContent: "⭐" })); b.append(false ? o.name : Object.assign(document.createElement("small"), { textContent: o.name }));
+    const b = document.createElement("button"); b.dataset.key = b.dataset.mine = `mine${i}`; b.title = o.name; b.setAttribute("aria-label", o.name); if (o.drawing?.marks?.length) { b.classList.add("mini"); b.append(tiny(o.drawing.marks)); } else b.append(Object.assign(document.createElement("span"), { textContent: "⭐" }), Object.assign(document.createElement("small"), { textContent: o.name }));
     b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
   });
 }
-$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { const mid = making; if (mid) { maker.done(); make(false); } kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(mid); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; wake(); history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); }; $("shelf").append(b);
 }
+// Your own drawing. A friend's visit shows the closed book and one button.
+function visit(on) { guest = on; document.body.classList.toggle("guest", on); $("mine").textContent = on || !drawn() ? "Draw your own" : "Edit"; }
+const drawn = () => { const n = $("shelf").querySelector("[aria-current=true]")?.dataset.mine?.slice(4); return n === undefined ? null : kept.list()[n]?.drawing ?? null; };
+function make(on) { making = on; document.body.classList.toggle("making", on); if (on) { $("send").hidden = true; } else $("what").textContent = WHAT; shown = null; $("done").textContent = "Done"; }
+const WHAT = $("what").textContent, maker = drawingRoom({ box: $("bench"), pad: $("pad"), say: toast, hint: (t) => { $("what").textContent = t; shown = null; $("done").textContent = maker.tab === "draw" ? "Make it move" : "Done"; }, show(r, at) {
+  open(r); wait = at ? 0 : 0.15; if (at === "end") run = { t: LOOK + SPEED_UP / 2 + (last() - 15) / RATE }; // the words come at the end
+} });
+$("mine").onclick = $("mine2").onclick = () => { if (film || making) return; wake(); if (innerWidth <= 820) scrollTo({ top: 0 }); const old = guest ? null : drawn(); was = { recipe: current, key: $("shelf").querySelector("[aria-current=true]")?.dataset.key ?? null }; gift = false; document.body.classList.remove("gift"); visit(false); run = null; wait = 0; pos = goal = 0; scene?.settle(0); make(true); maker.start(old); };
+$("done").onclick = () => { if (maker.tab === "draw") { maker.next(); return; } finish(); };
+function finish() {
+  const r = maker.done(); make(false); if (!r) { open(was.recipe, { key: was.key }); return; }
+  open(r.recipe); kept.keep({ name: current.name, text: JSON.stringify(plain(parseRecipe(current))), drawing: r.drawing }); history.replaceState(null, "", location.pathname + location.search); showMine("mine0"); $("mine").textContent = "Edit"; $("send").hidden = false;
+}
+$("send").onclick = () => $("share").onclick();
 try { scene = new Scene(canvas); } catch (e) { console.error(e); $("film").hidden = true; toast("This browser can't show the book in 3D. You can still print it."); }
 canvas.addEventListener("webglcontextlost", (e) => e.preventDefault()); canvas.addEventListener("webglcontextrestored", () => { scene = new Scene(canvas); if (movie) { scene.show(movie); scene.settle(pos); } });
 showMine();
 const given = $("book-recipe"); // set when an AI agent saved this page with a book inside
-if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true }))) open(r, { key }); if (location.hash.startsWith("#book=")) brokenLink(); }
-$("mine").onclick = () => $("panel").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true, own: true }))) open(r, { key }); if (location.hash.startsWith("#book=")) brokenLink(); }
+
+addEventListener("click", () => $("toast").classList.remove("on"), true); // a message never covers what comes next
 requestAnimationFrame(tick);
-window.thumbflick = { get movie() { return movie; }, get pos() { return pos; }, get scene() { return scene; }, go(p) { run = null; wait = 0; pos = goal = p; scene.settle(p); }, flip, sheets };
+window.thumbflick = { get movie() { return movie; }, get pos() { return pos; }, get recipe() { return current; }, get scene() { return scene; }, go(p) { run = null; wait = 0; pos = goal = p; scene.settle(p); }, flip, sheets };
 
 return {  };
 })();</script>

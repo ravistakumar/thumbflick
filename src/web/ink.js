@@ -6,7 +6,7 @@ export function strokes(x, items) {
   for (const i of items) {
     x.globalAlpha = i.a ?? 1; x.beginPath();
     if (i.polys) { for (const l of i.polys) trace(l, true); const edge = () => { x.strokeStyle = i.line; x.lineWidth = i.wide; x.stroke(); }; if (i.line && i.under) edge(); if (i.fill) { x.fillStyle = i.fill; x.fill(); } if (i.line && !i.under) edge(); }
-    else { trace(i.path); x.strokeStyle = i.color; x.lineWidth = i.wide; x.stroke(); }
+    else { trace(i.path); const [a, b] = i.path; if (i.path.length === 2 && a[0] === b[0] && a[1] === b[1]) x.lineTo(a[0] + 0.001, a[1]); /* a canvas leaves out a line without any length, such as the dot of a "!" */ x.strokeStyle = i.color; x.lineWidth = i.wide; x.stroke(); }
   }
   x.globalAlpha = 1;
 }
