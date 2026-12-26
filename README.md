@@ -4,7 +4,9 @@
 
 **[Open thumbflick](https://ravistakumar.github.io/thumbflick/)** on your phone or computer. Nothing to install, no account.
 
-![A paper flipbook flicks past a thumb. A cat pushes a cup off a table and laughs. The cup comes back with three friends, and they push the cat off the table](docs/demo.gif)
+[![Someone types an idea into thumbflick, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a flipbook about a sheep and a fence flicks past a thumb. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+
+<sub>22 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/sheep.json).</sub>
 
 Your AI is good at jokes and bad at animation. Ask it for a flipbook and you get twelve stiff pictures that don't match. So thumbflick splits the job. The AI draws a few characters from simple shapes and writes a short script: who goes where on which page, and what goes wrong. thumbflick draws every page in between, with winding up, curves, squash and stretch, and ears that swing after the head. Then it checks that your eye can follow it, and prints it.
 
@@ -13,24 +15,36 @@ A cat, a cup, and the cup's friends. A candle that blows back. Sheep number thre
 ## Make one
 
 1. [Open thumbflick](https://ravistakumar.github.io/thumbflick/).
-2. Say what should happen and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
-3. Paste the answer back and press **Flip it**. Drag to go slowly, forwards and backwards.
-4. Print it. The first page shows how to cut and clip it.
+2. Say what should happen and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
+3. Paste the answer back and it starts to flip. Press **Flip it** to see it again. Drag to go slowly, forwards and backwards.
+4. Press **Print it**. The first page shows how to cut and clip it.
 
 The whole app is one file, so you can also keep it: open [`thumbflick.html`](thumbflick.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. thumbflick itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![The thumbflick page: a flipbook held by a big clip, with a cartoon thumb at its edge, and a birthday kid with cream on the face who looks at a very happy candle](docs/page.png)
+![A paper flipbook flicks past a thumb. A cat pushes a cup off a table and laughs. The cup comes back with three friends, and they push the cat off the table](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[thumbflick<br/>draws every page in between]
+    C -->|good| D[Print it, clip it, flip it]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## Making it for real
 
 You need thick paper, a paper cutter or scissors, and one big binder clip, 32 mm or wider.
 
-- Print at **100%** on paper of 160 g/m² or a little more. A4 and Letter both work. Every sheet has a line of 5 cm to check.
-- A book is 4 to 6 sheets with ten cards on each. Put the sheets on a stack with sheet 1 on top. Put two small clips on the bottom edge, and cut the whole stack at once: the three long cuts first, then across from the top. Check that your cutter takes that many.
-- Only scissors? Cut one sheet at a time, the last sheet first, and drop every card on the pile with its letter.
-- Now you have ten piles, A to J. Put A on top of B, that on top of C, and so on. **The pages are in order. There is nothing to sort.**
-- Tap the picture side against something that leans a little, so that every page sticks out a tiny bit more than the one above it. That is why your thumb catches them one by one.
-- Push the clip over the white edge. It does the job of staples or glue, which have a hard time with 50 cards.
+1. Print at **100%** on paper of 160 g/m² or a little more. A4 and Letter both work. Every sheet has a line of 5 cm to check.
+2. A book is 4 to 6 sheets with ten cards on each. Put the sheets on a stack with sheet 1 on top. Put two small clips on the bottom edge, and cut the whole stack at once: the three long cuts first, then across from the top. Check that your cutter takes that many.
+
+   Only scissors? Cut one sheet at a time, the last sheet first, and drop every card on the pile with its letter.
+3. Now you have ten piles, A to J. Put A on top of B, that on top of C, and so on. **The pages are in order. There is nothing to sort.**
+4. Tap the picture side against something that leans a little, so that every page sticks out a tiny bit more than the one above it. That is why your thumb catches them one by one.
+5. Push the clip over the white edge. It does the job of staples or glue, which have a hard time with 50 cards.
 
 Paper cutters and scissors are sharp, and strong clips pinch. Children need a grown-up for both.
 
@@ -61,6 +75,9 @@ node bin/thumbflick.mjs make examples/candle.json --picture
 It writes the page and a picture, and exits with 0 when the book is ready to print and 1 when the recipe needs changes, and says which. `--json` prints the same as data.
 
 ## What a recipe looks like
+
+<details>
+<summary>See a complete example</summary>
 
 The AI never writes the pages in between. This is a complete book of 38 pages:
 
@@ -94,6 +111,8 @@ The AI never writes the pages in between. This is a complete book of 38 pages:
 ```
 
 The full format is in the [guide the AI reads](skills/thumbflick/SKILL.md), and there are six cartoons to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
