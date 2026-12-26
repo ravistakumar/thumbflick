@@ -4,23 +4,26 @@
 
 **[Open thumbflick](https://ravistakumar.github.io/thumbflick/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into thumbflick, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a flipbook about a sheep and a fence flicks past a thumb. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![Someone presses Draw your own, draws a pink bunny in one line, taps in two eyes and adds a smile and legs. They press Make it move, and the bunny comes alive in a flipbook. They pick a story where it has babies, put it in space and write Happy birthday Maya on the last page. They press Send it, and a friend opens the link, sees a closed book and flips it. Then someone asks an AI for a cartoon about a sheep and a fence, copies its answer and pastes it back, and the new flipbook plays. They press Print it, and the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>22 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/sheep.json).</sub>
-
-Your AI is good at jokes and bad at animation. Ask it for a flipbook and you get twelve stiff pictures that don't match. So thumbflick splits the job. The AI draws a few characters from simple shapes and writes a short script: who goes where on which page, and what goes wrong. thumbflick draws every page in between, with winding up, curves, squash and stretch, and ears that swing after the head. Then it checks that your eye can follow it, and prints it.
+<sub>56 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chats are mock-ups, and the AI's answer is [one of the examples](examples/sheep.json).</sub>
 
 A cat, a cup, and the cup's friends. A candle that blows back. Sheep number three, who has had a long day.
 
 ## Draw one with your finger
 
-Press **Draw your own**. Draw a body, tap where the eyes go, and add a mouth and legs. Press **Make it move** and pick what happens: it hops about, blasts off, falls in love, gets a fright, grows huge or has babies. Choose a place, write a few words for the last page, put your name on it, and press **Send it**. Your friend gets a closed book to open. No AI needed, and you can print it like any other.
+1. [Open thumbflick](https://ravistakumar.github.io/thumbflick/) and press **Draw your own**. Draw a body, tap where the eyes go, and add a mouth and legs.
+2. Press **Make it move** and pick what happens: it hops about, blasts off, falls in love, gets a fright, grows huge or has babies.
+3. Choose a place, write a few words for the last page and put your name on it. Press **Done**.
+4. Press **Send it**. On a phone, pick who gets it. On a computer the link is copied, so paste it into a message. Your friend gets a closed book to open.
+
+No AI needed, and you can print it like any other.
 
 ## Ask an AI for one
 
 1. [Open thumbflick](https://ravistakumar.github.io/thumbflick/).
 2. Say what should happen and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
-3. Come back, press **Paste the answer** and it starts to flip. Press **Again** to see it once more. Drag to go slowly, forwards and backwards.
+3. Come back, press **Paste the answer** and it starts to flip. Press **Flip it again** (**Again** on a phone) to see it once more. Drag to go slowly, forwards and backwards.
 4. Press **Print it**. The first page shows how to cut and clip it.
 
 The whole app is one file, so you can also keep it: open [`thumbflick.html`](thumbflick.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. thumbflick itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
@@ -28,6 +31,8 @@ The whole app is one file, so you can also keep it: open [`thumbflick.html`](thu
 ![A paper flipbook flicks past a thumb. A cat pushes a cup off a table and laughs. The cup comes back with three friends, and they push the cat off the table](docs/demo.gif)
 
 ## How it works
+
+Your AI is good at jokes and bad at animation. Ask it for a flipbook and you get twelve stiff pictures that don't match. So thumbflick splits the job. The AI draws a few characters from simple shapes and writes a short script: who goes where on which page, and what goes wrong. thumbflick draws every page in between, with winding up, curves, squash and stretch, and ears that swing after the head. Then it checks that your eye can follow it, and prints it.
 
 ```mermaid
 flowchart TD
