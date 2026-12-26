@@ -39,6 +39,8 @@ export function bend(f, over, lift, z) {
   return out;
 }
 
+// The picture for the back of a page that has turned: its own if it is still kept, or else any page of this book. Never one left over from the last book.
+export const kept = (pool, n) => pool.find((p) => p.n === n) ?? pool.find((p) => p.n >= 0);
 export class Scene {
   constructor(canvas) {
     this.canvas = canvas; const gl = (this.gl = canvas.getContext("webgl2", { antialias: true, alpha: false, preserveDrawingBuffer: true })); if (!gl) throw new Error("no webgl");
@@ -76,7 +78,7 @@ export class Scene {
     add(3, [1, 1, 1], null, () => { cube(0, 0, BASE, LONG, TALL, high(low), N - low); });
     let tip = [LONG, high(first)];
     for (let i = 0; i <= low; i++) {
-      const f = i === this.last ? 0 : this.turns[i], ahead = Math.max(0, i - Math.max(pos, first)), lift = (0.1 + 0.55 * rush) * Math.exp(-ahead / 2.6) * (i === this.last ? 0.3 : 1), over = 2.1 + Math.min(0.68, Math.max(0, pos - i) * 0.03), side = (l, ghost) => add(1, [1, 1, 1], f < 0.6 && i < first + 4 ? this.page(i) : this.pool[0]?.id ?? this.page(i), () => { for (let k = 0; k < PARTS; k++) { const a = l[k], b = l[k + 1], na = [-Math.sin((a[2] + b[2]) / 2), 0, Math.cos((a[2] + b[2]) / 2)], nb = [-Math.sin((b[2] + (l[k + 2] ?? b)[2]) / 2), 0, Math.cos((b[2] + (l[k + 2] ?? b)[2]) / 2)], s = k / PARTS, t = (k + 1) / PARTS; v(a[0], 0, a[1], s, 1, na); v(b[0], 0, b[1], t, 1, nb); v(b[0], TALL, b[1], t, 0, nb); v(a[0], 0, a[1], s, 1, na); v(b[0], TALL, b[1], t, 0, nb); v(a[0], TALL, a[1], s, 0, na); } }, ghost), l = bend(f, over, lift, high(i)); if (f === 0 && i === Math.min(this.last, Math.max(first, Math.ceil(pos)))) tip = l[PARTS];
+      const f = i === this.last ? 0 : this.turns[i], ahead = Math.max(0, i - Math.max(pos, first)), lift = (0.1 + 0.55 * rush) * Math.exp(-ahead / 2.6) * (i === this.last ? 0.3 : 1), over = 2.1 + Math.min(0.68, Math.max(0, pos - i) * 0.03), side = (l, ghost) => add(1, [1, 1, 1], f < 0.6 && i < first + 4 ? this.page(i) : (kept(this.pool, i)?.id ?? this.page(i)), () => { for (let k = 0; k < PARTS; k++) { const a = l[k], b = l[k + 1], na = [-Math.sin((a[2] + b[2]) / 2), 0, Math.cos((a[2] + b[2]) / 2)], nb = [-Math.sin((b[2] + (l[k + 2] ?? b)[2]) / 2), 0, Math.cos((b[2] + (l[k + 2] ?? b)[2]) / 2)], s = k / PARTS, t = (k + 1) / PARTS; v(a[0], 0, a[1], s, 1, na); v(b[0], 0, b[1], t, 1, nb); v(b[0], TALL, b[1], t, 0, nb); v(a[0], 0, a[1], s, 1, na); v(b[0], TALL, b[1], t, 0, nb); v(a[0], TALL, a[1], s, 0, na); } }, ghost), l = bend(f, over, lift, high(i)); if (f === 0 && i === Math.min(this.last, Math.max(first, Math.ceil(pos)))) tip = l[PARTS];
       // A page that flies past quickly is a blur, as it is for your eye. It is drawn a few times, each one see-through.
       if (f <= 0 || f >= 1 || rush < 0.05) side(l, 1); else for (let k = 0, n = 14, ghost = 1 - (1 - (0.995 - 0.5 * rush)) ** (1 / n); k < n; k++) side(bend(Math.min(0.995, Math.max(0.005, f + rush * 0.42 * (k / (n - 1) - 0.5))), over, lift, high(i)), ghost);
     }

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { Scene, kept } from "../src/web/scene.js";
 import { allSheets, steps, stepDrawings, SHEET } from "../src/core/sheets.js";
 import { leafSvg } from "../src/core/sheets.js";
 import { NAMES, read, film } from "./measure.mjs";
@@ -28,3 +29,13 @@ test("the picture stays out of the bound margin", () => {
 test("faces that matter are well inside the picture at the end", () => { for (const n of NAMES) { const f = film(read(n)), p = f.pages.at(-1), inside = p.actors.filter((a) => a.alive !== false && [...a.parts.values()].some((q) => { const x = q.limb ? q.curve[7][0] : q.frame[4]; return q.show && x > 5 && x < 67; })); assert.ok(inside.length > 0, n); } });
 test("the 5 cm line is 5 cm, and nothing odd is in the drawings", () => { for (const s of allSheets(film(read("cat")))) { assert.match(s, /viewBox="0 0 190 262" width="190mm" height="262mm"/); assert.match(s, /M137 [\d.]+v2\.6h50v-2\.6/); assert.doesNotMatch(s, /NaN|undefined|Infinity/); } });
 test("a step for every drawing, and a warning where it's sharp", () => { const f = film(read("cat")), s = steps(f); assert.equal(s.length, stepDrawings(f).length); assert.match(s.map((x) => x[1]).join(" "), /grown-up/); assert.match(s.map((x) => x[1]).join(" "), /binder clip[^]*staples/); });
+
+test("a turned page never shows a picture from the last book", () => {
+  const pool = [{ n: 0, id: "cat cover" }, { n: 1, id: "cat page" }];
+  Scene.prototype.show.call({ pool }, { book: { pages: 38 } });
+  assert.equal(kept(pool, 0), undefined);
+  pool.push({ n: 3, id: "page 3" });
+  assert.equal(kept(pool, 0).id, "page 3");
+  pool[1] = { n: 0, id: "new cover" };
+  assert.equal(kept(pool, 0).id, "new cover");
+});
