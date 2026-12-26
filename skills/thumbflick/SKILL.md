@@ -51,7 +51,7 @@ THE SCRIPT is a list of steps: { "page": 12, "note": "what happens", "do": { "ca
   - soft starts and ends gently. steady keeps one speed. start speeds up, stop slows down. snap winds up first and then goes: best for pushing, grabbing and hitting. spring wobbles into place: best for popping up and growing. fall and bounce are for things that drop. jump crouches and flies in a curve ("arc" is the height). hop makes little jumps ("hops" says how many). walk moves the legs. cut is at once.
 - "turn": degrees clockwise. "size": 1.2 or [width, height]. "flip": true looks left. "show": true or false. "layer": 1 in front of the others, -1 behind them. "shake": 1 trembles.
 - "with": "cat.paw" makes a thing go along with a part of someone else, and "at" is then the distance from it.
-- "eyes": "you", "left", "right", "up", "down" or a name such as "cup". "mood": calm, happy, laugh, smug, bored, sleepy, asleep, sad, angry, shock, scared, strain, blow, chew.
+- "eyes": "you", "left", "right", "up", "down" or a name such as "cup". "mood": calm, smile, happy, laugh, smug, bored, sleepy, asleep, sad, angry, shock, scared, strain, blow, chew.
 - "parts": { "head": { "turn": -10 }, "arm": { "reach": "cup" } }. A part can "turn", "move": [x, y], change its "size", "show", and take its own "how" and "for". A limb can "reach" a name such as "cup", a point measured from its own [0, 0], or "rest".
 - "camera": { "at": [x, y], "zoom": 1 to 4, "shake": 1 }. "fx": { "kind", "at": [x, y] or a name, "for", "size", "color" }, and wind, fire and rain also take "to". Kinds: dust, stars, drops, hearts, bits, zzz, smoke, lines, rain, wind, fire.
 - Someone who comes in later starts outside the picture, for example at x = -15 or x = 87.
