@@ -1591,6 +1591,7 @@ const drawn = () => { const n = $("shelf").querySelector("[aria-current=true]")?
 function make(on) { making = on; document.body.classList.toggle("making", on); if (on) { $("send").hidden = true; } else $("what").textContent = WHAT; shown = null; $("done").textContent = "Done"; }
 const WHAT = $("what").textContent, maker = drawingRoom({ box: $("bench"), pad: $("pad"), say: toast, hint: (t) => { $("what").textContent = t; shown = null; $("done").textContent = maker.tab === "draw" ? "Make it move" : "Done"; }, show(r, at) {
   open(r); wait = at ? 0 : 0.15; if (at === "end") run = { t: LOOK + SPEED_UP / 2 + (last() - 15) / RATE }; // the words come at the end
+  if (run) { pos = goal = riffle(run.t, last()); scene?.settle(pos); } // the book is already open there, so no pages fly up at once
 } });
 $("mine").onclick = $("mine2").onclick = () => { if (film || making) return; wake(); if (innerWidth <= 820) scrollTo({ top: 0 }); const old = guest ? null : drawn(); was = { recipe: current, key: $("shelf").querySelector("[aria-current=true]")?.dataset.key ?? null }; gift = false; document.body.classList.remove("gift"); visit(false); run = null; wait = 0; pos = goal = 0; scene?.settle(0); make(true); maker.start(old); };
 $("done").onclick = () => { if (maker.tab === "draw") { maker.next(); return; } finish(); };
