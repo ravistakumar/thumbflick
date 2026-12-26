@@ -15,8 +15,8 @@ A cat, a cup, and the cup's friends. A candle that blows back. Sheep number thre
 ## Make one
 
 1. [Open thumbflick](https://ravistakumar.github.io/thumbflick/).
-2. Say what should happen and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back and it starts to flip. Press **Flip it** to see it again. Drag to go slowly, forwards and backwards.
+2. Say what should happen and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+3. Come back, press **Paste the answer** and it starts to flip. Press **Flip it** to see it again. Drag to go slowly, forwards and backwards.
 4. Press **Print it**. The first page shows how to cut and clip it.
 
 The whole app is one file, so you can also keep it: open [`thumbflick.html`](thumbflick.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. thumbflick itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
